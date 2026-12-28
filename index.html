@@ -684,6 +684,7 @@
           <a href="#temperature-card" class="toc-pill">5. Temperature &amp; Tint</a>
           <a href="#light-material-card" class="toc-pill">6. Light &amp; Materials</a>
           <a href="#tone-curve-card" class="toc-pill">7. Tone &amp; RGB Curves</a>
+          <a href="#vectorscope-card" class="toc-pill">8. Vectorscope</a>
         </div>
       </div>
       <div>
@@ -695,6 +696,15 @@
           <a href="#relativity-card" class="toc-pill">1. Warm/Cool &amp; Relativity</a>
           <a href="#harmonies-card" class="toc-pill">2. All 6 Color Groups</a>
           <a href="#balance-card" class="toc-pill">3. 60&ndash;30&ndash;10 Balance</a>
+        </div>
+      </div>
+      <div>
+        <a href="#color-grading" class="toc-group-title">
+          <span class="lesson-num" style="font-size: 11px; padding: 2px 7px;">03</span>
+          <span>Color Grading Studio</span>
+        </a>
+        <div class="toc-links">
+          <a href="#grading-lab-card" class="toc-pill">Temp &middot; Expo &middot; Curves &middot; Skin Mask</a>
         </div>
       </div>
     </nav>
@@ -1840,6 +1850,192 @@
           </div>
         </div>
       </div>
+
+      <!-- STEP 8: READING A VECTORSCOPE (HUE, SATURATION & SKIN TONE LINE) -->
+      <div class="card" id="vectorscope-card" style="margin-top: 24px;">
+        <div class="step-heading">
+          <span class="step-num">Step 8</span>
+          <h2>Reading a Vectorscope (Hue, Saturation &amp; Skin Tone Line)</h2>
+        </div>
+        <p style="color: var(--muted); margin-bottom: 16px;">
+          While a <strong>Histogram</strong> measures <em>Brightness (Value)</em>, a <strong>Vectorscope</strong> is a live circular radar for
+          <strong>Hue &amp; Saturation</strong>. It completely ignores brightness and maps every pixel in your image by its color direction and intensity.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #e2e8f0; display: block; margin-bottom: 3px; font-size: 12.5px;">1. Check White Balance</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Neutral grays, whites, and blacks sit at the <strong>exact center</strong>. If the cloud drifts off-center, you have a color cast.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #60a5fa; display: block; margin-bottom: 3px; font-size: 12.5px;">2. Check Saturation &amp; Palette</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;"><strong>Angle = Hue</strong>, <strong>Distance from center = Saturation</strong>. Keep pixels inside the target boxes to avoid clipped, radioactive colors.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #fbbf24; display: block; margin-bottom: 3px; font-size: 12.5px;">3. Check the Skin Tone Line</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Every human skin tone on Earth sits on the <strong>10:30 line</strong> (between Red &amp; Yellow) because of blood under the skin.</span>
+          </div>
+        </div>
+
+        <div class="schema-box">
+          <div class="schema-head" style="flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="vs-preset" data-id="healthy" style="background: var(--accent); color: #ffffff; border: 1px solid var(--accent); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Healthy Portrait</button>
+              <button type="button" class="vs-preset" data-id="bluecast" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Cold Blue Cast</button>
+              <button type="button" class="vs-preset" data-id="greencast" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Green Cast</button>
+              <button type="button" class="vs-preset" data-id="tealorange" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Teal &amp; Orange</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 11.5px;">
+              <span style="color: var(--muted);">Saturation</span>
+              <input id="vsSatSl" type="range" min="0" max="180" value="100" style="width: 110px; accent-color: var(--accent);" />
+              <span id="vsSatVal" style="font-family: ui-monospace, monospace; color: var(--text);">100%</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; align-items: center;">
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+              <canvas id="vsSceneCanvas" width="340" height="220" style="width: 100%; height: auto; display: block;"></canvas>
+              <div id="vsInsight" style="padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.45;"></div>
+            </div>
+
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <canvas id="vsScopeCanvas" width="240" height="240" style="width: 100%; max-width: 240px; height: auto; display: block; border-radius: 50%; background: #0b0e14; border: 1px solid rgba(255,255,255,0.14);"></canvas>
+              <div style="font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; text-align: center;">
+                Center = Gray &middot; <span style="color: #fbbf24;">Gold Line = Skin Tone Line</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const SW = 340, SH = 220;
+          const sceneCv = document.getElementById("vsSceneCanvas");
+          const scopeCv = document.getElementById("vsScopeCanvas");
+          const satSl = document.getElementById("vsSatSl");
+          const satVal = document.getElementById("vsSatVal");
+          const insight = document.getElementById("vsInsight");
+
+          const base = document.createElement("canvas"); base.width = SW; base.height = SH;
+          const bctx = base.getContext("2d");
+          // Neutral studio backdrop + 50% gray wall + healthy portrait skin + neutral shirt
+          bctx.fillStyle = "#5a6068"; bctx.fillRect(0, 0, SW, SH);
+          bctx.fillStyle = "#7c8086"; bctx.fillRect(20, 20, 90, 60); // Gray reference panel
+          bctx.fillStyle = "#323842"; bctx.beginPath(); bctx.roundRect(112, 134, 116, 86, [34, 34, 0, 0]); bctx.fill();
+          bctx.fillStyle = "#d29674"; bctx.beginPath(); bctx.arc(170, 94, 42, 0, Math.PI * 2); bctx.fill();
+          bctx.fillStyle = "#e2ad8c"; bctx.beginPath(); bctx.arc(158, 86, 18, 0, Math.PI * 2); bctx.fill();
+          bctx.fillStyle = "#282220"; bctx.beginPath(); bctx.arc(170, 78, 40, Math.PI, Math.PI * 2); bctx.fill();
+          const raw = bctx.getImageData(0, 0, SW, SH).data;
+
+          const MODES = {
+            healthy:    { bg: [1, 1, 1],       skin: [1, 1, 1],       note: "<strong>Healthy Portrait:</strong> Gray background sits at the <strong>center</strong>, and skin pixels line up cleanly along the <strong>Gold Skin Tone Line</strong>." },
+            bluecast:   { bg: [0.76, 0.90, 1.32], skin: [0.78, 0.90, 1.28], note: "<strong>Cold Blue Cast:</strong> The entire pixel cloud drifts right toward <strong>B (Blue)</strong> &mdash; the skin falls off the Skin Tone Line and looks cold/sick." },
+            greencast:  { bg: [0.82, 1.22, 0.80], skin: [0.85, 1.18, 0.82], note: "<strong>Green Fluorescent Cast:</strong> Pixels pull toward <strong>G (Green)</strong> &mdash; the Vectorscope catches the tint immediately even if your eyes adapt!" },
+            tealorange: { bg: [0.64, 1.05, 1.28], skin: [1.14, 0.96, 0.82], note: "<strong>Teal &amp; Orange Cinema:</strong> Background sits cleanly in <strong>Cyan/Blue</strong> while skin stays locked onto the <strong>Gold Skin Tone Line</strong>!" },
+          };
+          let modeId = "healthy";
+
+          function drawVectorscope(canvas, rgbPixels, skinMaskArr) {
+            const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+            const cx = w / 2, cy = h / 2, R = w * 0.44;
+            ctx.clearRect(0, 0, w, h);
+
+            // Graticule rings (25%, 50%, 75%, 100%)
+            ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1;
+            [0.25, 0.5, 0.75, 1].forEach((f) => { ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, Math.PI * 2); ctx.stroke(); });
+            ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+
+            // Helper: BT.709 RGB (0..1) -> Vectorscope (x, y)
+            const toXY = (r, g, b) => {
+              const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              const cb = (b - y) / 1.8556;
+              const cr = (r - y) / 1.5748;
+              return [cx + cb * (R * 1.9), cy - cr * (R * 1.9)];
+            };
+
+            // Universal Skin Tone Line (I-axis ~10:30 between Red & Yellow)
+            const [sx, sy] = toXY(0.95, 0.58, 0.36);
+            const ang = Math.atan2(sy - cy, sx - cx);
+            ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 6 Primary/Secondary Broadcast Target Boxes (75% sat)
+            const targets = [
+              ["R",  [0.75, 0, 0],     "#ef4444"],
+              ["Yl", [0.75, 0.75, 0],  "#facc15"],
+              ["G",  [0, 0.75, 0],     "#22c55e"],
+              ["Cy", [0, 0.75, 0.75],  "#06b6d4"],
+              ["B",  [0, 0, 0.75],     "#3b82f6"],
+              ["Mg", [0.75, 0, 0.75],  "#ec4899"],
+            ];
+            ctx.font = "700 9.5px ui-monospace, monospace"; ctx.textAlign = "center";
+            targets.forEach(([lbl, rgb, col]) => {
+              const [tx, ty] = toXY(rgb[0], rgb[1], rgb[2]);
+              ctx.strokeStyle = col; ctx.lineWidth = 1.4;
+              ctx.strokeRect(tx - 5, ty - 5, 10, 10);
+              ctx.fillStyle = col; ctx.fillText(lbl, tx, ty - 8);
+            });
+
+            // Plot sampled pixels
+            for (let i = 0; i < rgbPixels.length; i += 4) {
+              const r = rgbPixels[i] / 255, g = rgbPixels[i + 1] / 255, b = rgbPixels[i + 2] / 255;
+              const [px, py] = toXY(r, g, b);
+              const isSkin = skinMaskArr && skinMaskArr[i >> 2];
+              ctx.fillStyle = isSkin ? "rgba(251, 191, 36, 0.55)" : `rgba(${rgbPixels[i]},${rgbPixels[i + 1]},${rgbPixels[i + 2]},0.32)`;
+              ctx.fillRect(px - 1, py - 1, isSkin ? 2.5 : 2, isSkin ? 2.5 : 2);
+            }
+          }
+
+          function renderVS() {
+            const sat = Number(satSl.value) / 100;
+            satVal.textContent = Math.round(sat * 100) + "%";
+            const M = MODES[modeId];
+
+            const ctx = sceneCv.getContext("2d");
+            const img = ctx.createImageData(SW, SH), dst = img.data;
+            const sampled = [], skinFlags = [];
+
+            for (let y = 0; y < SH; y++) {
+              for (let x = 0; x < SW; x++) {
+                const i = (y * SW + x) * 4;
+                const isSkin = Math.hypot(x - 170, y - 94) < 42 && y > 68;
+                const gM = isSkin ? M.skin : M.bg;
+                let r = (raw[i] / 255) * gM[0], g = (raw[i + 1] / 255) * gM[1], b = (raw[i + 2] / 255) * gM[2];
+                const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+                const r8 = Math.max(0, Math.min(255, Math.round(r * 255)));
+                const g8 = Math.max(0, Math.min(255, Math.round(g * 255)));
+                const b8 = Math.max(0, Math.min(255, Math.round(b * 255)));
+                dst[i] = r8; dst[i + 1] = g8; dst[i + 2] = b8; dst[i + 3] = 255;
+                if ((x & 3) === 0 && (y & 3) === 0) {
+                  sampled.push(r8, g8, b8, 255);
+                  skinFlags.push(isSkin ? 1 : 0);
+                }
+              }
+            }
+            ctx.putImageData(img, 0, 0);
+            drawVectorscope(scopeCv, sampled, skinFlags);
+            insight.innerHTML = M.note;
+          }
+
+          satSl.addEventListener("input", renderVS);
+          document.querySelectorAll(".vs-preset").forEach((b) => b.addEventListener("click", () => {
+            modeId = b.dataset.id;
+            document.querySelectorAll(".vs-preset").forEach((x) => {
+              const act = x === b;
+              x.style.background = act ? "var(--accent)" : "var(--surface-2)";
+              x.style.color = act ? "#ffffff" : "var(--muted)";
+              x.style.borderColor = act ? "var(--accent)" : "var(--border)";
+              x.style.fontWeight = act ? "600" : "400";
+            });
+            renderVS();
+          }));
+
+          renderVS();
+        })();
+      </script>
     </section>
 
     <!-- SECTION 2: COLOR GROUPS & COLOR RELATIVITY -->
@@ -2061,7 +2257,518 @@
         </div>
       </div>
     </section>
+
+    <!-- SECTION 3: COLOR GRADING — PUTTING IT ALL TOGETHER -->
+    <section class="section" id="color-grading" style="margin-top: 40px;">
+      <div class="section-header" style="margin-bottom: 18px;">
+        <span class="badge" style="display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; background: rgba(108, 140, 255, 0.14); color: var(--accent); border: 1px solid rgba(108, 140, 255, 0.35); margin-bottom: 8px;">Section 3</span>
+        <h2 style="font-size: 26px; margin-bottom: 6px;">Color Grading: Putting It All Together</h2>
+        <p style="color: var(--muted);">
+          Real color grading follows a clear <strong>3-stage pipeline</strong>: first fix the light (<strong>Temp &amp; Tint</strong>),
+          then set your brightness &amp; contrast (<strong>Exposure, Contrast &amp; Saturation</strong>), and finally sculpt your creative look
+          with <strong>Tone &amp; RGB Curves</strong>.
+        </p>
+      </div>
+
+      <div class="card" id="grading-lab-card">
+        <div class="step-heading">
+          <span class="step-num">Full Lab</span>
+          <h2>Interactive Color Grading Suite (Temp &middot; Exposure &middot; Curves)</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #fb923c; display: block; margin-bottom: 3px; font-size: 12.5px;">Stage 1 &mdash; Balance (Temp &amp; Tint)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Cancel any unwanted light cast first so neutral grays sit cleanly at 50% gray.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #f472b6; display: block; margin-bottom: 3px; font-size: 12.5px;">Stage 2 &mdash; Primary (Expo, Contrast, Sat)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Expand flat log footage across the histogram without clipping blacks or whites.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #60a5fa; display: block; margin-bottom: 3px; font-size: 12.5px;">Stage 3 &mdash; Look (Tone &amp; RGB Curves)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Add an S-curve, fade blacks, or split-tone Shadows vs. Highlights for your signature look.</span>
+          </div>
+        </div>
+
+        <div class="schema-box">
+          <!-- Cinematic Look Presets + Skin Mask Protection -->
+          <div class="schema-head" style="flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="grd-preset" data-id="raw" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Raw Flat Log</button>
+              <button type="button" class="grd-preset" data-id="neutral" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Rec.709 Base</button>
+              <button type="button" class="grd-preset" data-id="tealorange" style="background: var(--accent); color: #ffffff; border: 1px solid var(--accent); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Cinema Teal &amp; Orange</button>
+              <button type="button" class="grd-preset" data-id="golden" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Golden Film</button>
+              <button type="button" class="grd-preset" data-id="moody" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Moody Nordic</button>
+              <button type="button" class="grd-preset" data-id="matte" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;">Vintage Matte</button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+              <button id="grdSkinBtn" type="button" style="background: #10b981; color: #052e16; border: none; border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">&#128737;&#65039; Protect Skin Mask: ON</button>
+              <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); cursor: pointer;">
+                <input id="grdShowMask" type="checkbox" style="accent-color: #fbbf24;" />
+                Show Mask
+              </label>
+            </div>
+          </div>
+
+          <!-- Main Grading Workspace: Viewport + Scopes (left) & 3-Stage Controls (right) -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: stretch;">
+            <!-- Left: Graded Photo with Before/After Wipe + Live RGB Histogram & Vectorscope -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+                <canvas id="grdPhotoCanvas" width="420" height="250" style="width: 100%; height: auto; display: block; cursor: ew-resize; touch-action: none;"></canvas>
+                <div style="padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px;">
+                  <span style="color: var(--muted);">Before / After Wipe</span>
+                  <input id="grdWipeSl" type="range" min="0" max="100" value="38" style="flex: 1; accent-color: var(--accent);" />
+                  <span id="grdWipeVal" style="font-family: ui-monospace, monospace; color: var(--text);">38%</span>
+                </div>
+              </div>
+
+              <!-- Live Scopes Row: RGB Histogram (left) + Vectorscope with Skin Tone Line (right) -->
+              <div style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 10px; align-items: stretch;">
+                <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 6px;">
+                    <strong style="color: var(--text);">RGB Histogram</strong>
+                    <span id="grdClipInfo" style="font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--muted);">Clean Range</span>
+                  </div>
+                  <canvas id="grdHistCanvas" width="260" height="106" style="width: 100%; height: auto; display: block; border-radius: 6px; background: #0d1016; border: 1px solid rgba(255,255,255,0.1);"></canvas>
+                </div>
+
+                <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
+                  <strong style="font-size: 11px; color: var(--text); margin-bottom: 4px;">Vectorscope</strong>
+                  <canvas id="grdVecCanvas" width="116" height="116" style="width: 116px; max-width: 100%; height: auto; display: block; border-radius: 50%; background: #0d1016; border: 1px solid rgba(255,255,255,0.14);"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3-Stage Grading Panel (1. Temp/Tint, 2. Expo/Contrast/Sat, 3. Tone/RGB Curve) -->
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <!-- Stage 1: Temp & Tint -->
+              <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                <div style="font-size: 11.5px; font-weight: 700; color: #fb923c; text-transform: uppercase; letter-spacing: 0.04em;">1. White Balance</div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Temp</span>
+                  <input id="grdTemp" type="range" min="-80" max="80" value="14" style="flex: 1; height: 8px; border-radius: 999px; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #3b82f6, #cbd5e1, #f97316); cursor: pointer;" />
+                  <span id="grdTempV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">+14</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Tint</span>
+                  <input id="grdTint" type="range" min="-80" max="80" value="8" style="flex: 1; height: 8px; border-radius: 999px; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #22c55e, #cbd5e1, #ec4899); cursor: pointer;" />
+                  <span id="grdTintV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">+8</span>
+                </div>
+              </div>
+
+              <!-- Stage 2: Primary Exposure, Contrast, Saturation -->
+              <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                <div style="font-size: 11.5px; font-weight: 700; color: #f472b6; text-transform: uppercase; letter-spacing: 0.04em;">2. Primary Tone</div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Exposure</span>
+                  <input id="grdExp" type="range" min="-1.5" max="1.5" step="0.05" value="0.25" style="flex: 1; accent-color: #f472b6;" />
+                  <span id="grdExpV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">+0.25</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Contrast</span>
+                  <input id="grdCon" type="range" min="0.6" max="1.75" step="0.05" value="1.25" style="flex: 1; accent-color: #a855f7;" />
+                  <span id="grdConV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">1.25&times;</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Saturation</span>
+                  <input id="grdSat" type="range" min="0" max="180" step="1" value="132" style="flex: 1; accent-color: #22d3ee;" />
+                  <span id="grdSatV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">132%</span>
+                </div>
+              </div>
+
+              <!-- Stage 3: Tone & RGB Curve -->
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 11.5px; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.04em;">3. Tone &amp; RGB Curve</span>
+                  <div style="display: flex; gap: 4px;">
+                    <button type="button" class="grd-ch" data-ch="m" style="background: #ffffff; color: #0f172a; border: 1px solid #ffffff; border-radius: 5px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer;">Luma</button>
+                    <button type="button" class="grd-ch" data-ch="r" style="background: transparent; color: #f87171; border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer;">R</button>
+                    <button type="button" class="grd-ch" data-ch="g" style="background: transparent; color: #4ade80; border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer;">G</button>
+                    <button type="button" class="grd-ch" data-ch="b" style="background: transparent; color: #60a5fa; border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer;">B</button>
+                  </div>
+                </div>
+                <canvas id="grdCurveCanvas" width="320" height="145" style="width: 100%; height: auto; display: block; border-radius: 7px; background: #0d1016; border: 1px solid rgba(255,255,255,0.12); cursor: ns-resize; touch-action: none;"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      const PW = 420, PH = 250;
+      const XS = [0, 64, 128, 192, 255];
+      const CH_COL = { m: "#ffffff", r: "#ef4444", g: "#22c55e", b: "#3b82f6" };
+
+      const photoCv = document.getElementById("grdPhotoCanvas");
+      const histCv = document.getElementById("grdHistCanvas");
+      const vecCv = document.getElementById("grdVecCanvas");
+      const curveCv = document.getElementById("grdCurveCanvas");
+      const wipeSl = document.getElementById("grdWipeSl");
+      const wipeVal = document.getElementById("grdWipeVal");
+      const clipInfo = document.getElementById("grdClipInfo");
+      const skinBtn = document.getElementById("grdSkinBtn");
+      const showMaskCb = document.getElementById("grdShowMask");
+
+      const slTemp = document.getElementById("grdTemp"), vTemp = document.getElementById("grdTempV");
+      const slTint = document.getElementById("grdTint"), vTint = document.getElementById("grdTintV");
+      const slExp  = document.getElementById("grdExp"),  vExp  = document.getElementById("grdExpV");
+      const slCon  = document.getElementById("grdCon"),  vCon  = document.getElementById("grdConV");
+      const slSat  = document.getElementById("grdSat"),  vSat  = document.getElementById("grdSatV");
+
+      let protectSkin = true;
+
+      // Paint a flat, slightly cool/green "Raw Log" cinema scene (city dusk + glowing window + portrait subject)
+      const base = document.createElement("canvas");
+      base.width = PW; base.height = PH;
+      const bctx = base.getContext("2d");
+
+      const sky = bctx.createLinearGradient(0, 0, 0, PH * 0.65);
+      sky.addColorStop(0, "#465864");
+      sky.addColorStop(0.55, "#647a82");
+      sky.addColorStop(1, "#9aa096");
+      bctx.fillStyle = sky; bctx.fillRect(0, 0, PW, PH * 0.65);
+
+      const sun = bctx.createRadialGradient(305, PH * 0.56, 8, 305, PH * 0.56, 105);
+      sun.addColorStop(0, "#d4c8b4");
+      sun.addColorStop(0.45, "rgba(195, 178, 152, 0.55)");
+      sun.addColorStop(1, "rgba(150, 160, 155, 0)");
+      bctx.fillStyle = sun; bctx.fillRect(180, 30, 240, 160);
+
+      bctx.fillStyle = "#485458";
+      bctx.beginPath();
+      bctx.moveTo(0, PH * 0.66); bctx.lineTo(55, PH * 0.44); bctx.lineTo(130, PH * 0.54);
+      bctx.lineTo(205, PH * 0.46); bctx.lineTo(295, PH * 0.58); bctx.lineTo(PW, PH * 0.48);
+      bctx.lineTo(PW, PH * 0.66); bctx.closePath(); bctx.fill();
+
+      const gnd = bctx.createLinearGradient(0, PH * 0.66, 0, PH);
+      gnd.addColorStop(0, "#505d62"); gnd.addColorStop(1, "#2f383c");
+      bctx.fillStyle = gnd; bctx.fillRect(0, PH * 0.66, PW, PH * 0.34);
+
+      const ref = bctx.createRadialGradient(305, PH * 0.78, 6, 305, PH * 0.78, 72);
+      ref.addColorStop(0, "rgba(205, 176, 138, 0.62)");
+      ref.addColorStop(1, "rgba(80, 93, 98, 0)");
+      bctx.fillStyle = ref; bctx.fillRect(210, PH * 0.66, 180, PH * 0.34);
+
+      // Foreground subject (jacket + warm skin-tone face/neck)
+      bctx.fillStyle = "#39464d";
+      bctx.beginPath(); bctx.roundRect(88, PH * 0.58, 74, PH * 0.42, [24, 24, 0, 0]); bctx.fill();
+      bctx.fillStyle = "#b59580";
+      bctx.fillRect(117, PH * 0.52, 16, 16); // Neck
+      bctx.beginPath(); bctx.arc(125, PH * 0.44, 24, 0, Math.PI * 2); bctx.fill();
+      bctx.fillStyle = "#c9a88e";
+      bctx.beginPath(); bctx.arc(134, PH * 0.43, 12, 0, Math.PI * 2); bctx.fill();
+      bctx.fillStyle = "#3c4347";
+      bctx.beginPath(); bctx.arc(121, PH * 0.39, 22, Math.PI, Math.PI * 2); bctx.fill();
+
+      bctx.fillStyle = "#363e42"; bctx.fillRect(302, PH * 0.30, 5, PH * 0.48);
+      bctx.fillStyle = "#dfd2bc"; bctx.beginPath(); bctx.arc(304.5, PH * 0.30, 9, 0, Math.PI * 2); bctx.fill();
+
+      const rawData = bctx.getImageData(0, 0, PW, PH).data;
+
+      // Precompute soft Secondary Skin Mask (HSL Skin Qualifier + Power Window around face/neck)
+      const skinMask = new Float32Array(PW * PH);
+      for (let y = 0; y < PH; y++) {
+        for (let x = 0; x < PW; x++) {
+          const p = y * PW + x, i = p * 4;
+          const r = rawData[i], g = rawData[i + 1], b = rawData[i + 2];
+          // Soft power window centered on face/neck + warm skin hue qualifier (R > G > B)
+          const dist = Math.hypot((x - 125) / 30, (y - 115) / 36);
+          const win = Math.max(0, Math.min(1, 1.35 - dist));
+          const qual = (r > g + 10 && g > b + 6 && r > 120) ? 1 : 0;
+          skinMask[p] = win * qual;
+        }
+      }
+
+      let curves = {
+        m: [0, 44, 128, 212, 255],
+        r: [0, 58, 130, 204, 255],
+        g: [0, 64, 128, 192, 255],
+        b: [12, 82, 126, 174, 238],
+      };
+      let activeCh = "m";
+
+      function buildLut(pts) {
+        const n = 5, ds = [], ms = new Array(n).fill(0);
+        for (let i = 0; i < n - 1; i++) ds.push((pts[i + 1] - pts[i]) / (XS[i + 1] - XS[i]));
+        ms[0] = ds[0]; ms[n - 1] = ds[n - 2];
+        for (let i = 1; i < n - 1; i++) ms[i] = ds[i - 1] * ds[i] <= 0 ? 0 : (ds[i - 1] + ds[i]) * 0.5;
+        for (let i = 0; i < n - 1; i++) {
+          if (Math.abs(ds[i]) < 1e-6) { ms[i] = 0; ms[i + 1] = 0; }
+          else {
+            const a = ms[i] / ds[i], b = ms[i + 1] / ds[i], h = Math.hypot(a, b);
+            if (h > 3) { const t = 3 / h; ms[i] = t * a * ds[i]; ms[i + 1] = t * b * ds[i]; }
+          }
+        }
+        const lut = new Uint8Array(256);
+        for (let x = 0; x < 256; x++) {
+          let i = 0; while (i < n - 2 && x > XS[i + 1]) i++;
+          const h = XS[i + 1] - XS[i], t = (x - XS[i]) / h, t2 = t * t, t3 = t2 * t;
+          const y = (2 * t3 - 3 * t2 + 1) * pts[i] + (t3 - 2 * t2 + t) * h * ms[i] + (-2 * t3 + 3 * t2) * pts[i + 1] + (t3 - t2) * h * ms[i + 1];
+          lut[x] = Math.max(0, Math.min(255, Math.round(y)));
+        }
+        return lut;
+      }
+
+      function drawGrdVectorscope(samples) {
+        const ctx = vecCv.getContext("2d"), w = vecCv.width, h = vecCv.height;
+        const cx = w / 2, cy = h / 2, R = w * 0.44;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1;
+        [0.5, 1].forEach((f) => { ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, Math.PI * 2); ctx.stroke(); });
+        ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+
+        const toXY = (r, g, b) => {
+          const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          return [cx + ((b - y) / 1.8556) * (R * 1.9), cy - ((r - y) / 1.5748) * (R * 1.9)];
+        };
+
+        // Gold Skin Tone Line
+        const [sx, sy] = toXY(0.95, 0.58, 0.36), ang = Math.atan2(sy - cy, sx - cx);
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.4; ctx.setLineDash([3, 2]);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Plot graded pixels (highlight skin pixels bright gold/orange!)
+        for (let i = 0; i < samples.length; i += 4) {
+          const [px, py] = toXY(samples[i] / 255, samples[i + 1] / 255, samples[i + 2] / 255);
+          const isSkin = samples[i + 3] === 1;
+          ctx.fillStyle = isSkin ? "rgba(251, 191, 36, 0.9)" : `rgba(${samples[i]},${samples[i + 1]},${samples[i + 2]},0.38)`;
+          ctx.fillRect(px - 1, py - 1, isSkin ? 2.6 : 1.8, isSkin ? 2.6 : 1.8);
+        }
+      }
+
+      function renderGrade() {
+        const temp = Number(slTemp.value), tint = Number(slTint.value);
+        const ev = Number(slExp.value), con = Number(slCon.value), sat = Number(slSat.value) / 100;
+        const wipePct = Number(wipeSl.value);
+        const showMask = showMaskCb.checked;
+
+        vTemp.textContent = (temp > 0 ? "+" : "") + temp;
+        vTint.textContent = (tint > 0 ? "+" : "") + tint;
+        vExp.textContent = (ev > 0 ? "+" : "") + ev.toFixed(2);
+        vCon.textContent = con.toFixed(2) + "×";
+        vSat.textContent = Math.round(sat * 100) + "%";
+        wipeVal.textContent = wipePct + "%";
+
+        let gr = Math.pow(2, (temp * 0.45 + tint * 0.18) / 100);
+        let gg = Math.pow(2, (-tint * 0.40) / 100);
+        let gb = Math.pow(2, (-temp * 0.55 + tint * 0.18) / 100);
+        const gl = 0.2126 * gr + 0.7152 * gg + 0.0722 * gb;
+        gr /= gl; gg /= gl; gb /= gl;
+
+        const expM = Math.pow(2, ev * 0.65);
+        const lutM = buildLut(curves.m), lutR = buildLut(curves.r), lutG = buildLut(curves.g), lutB = buildLut(curves.b);
+
+        const ctx = photoCv.getContext("2d");
+        const img = ctx.createImageData(PW, PH), dst = img.data;
+        const splitX = Math.round((wipePct / 100) * PW);
+        const bR = new Uint32Array(256), bG = new Uint32Array(256), bB = new Uint32Array(256);
+        const vecSamples = [];
+        let clipB = 0, clipW = 0;
+
+        for (let y = 0; y < PH; y++) {
+          for (let x = 0; x < PW; x++) {
+            const p = y * PW + x, i = p * 4;
+            const sm = skinMask[p];
+
+            // Full creative grade
+            let r = ((rawData[i] / 255) * gr * expM - 0.5) * con + 0.5;
+            let g = ((rawData[i + 1] / 255) * gg * expM - 0.5) * con + 0.5;
+            let b = ((rawData[i + 2] / 255) * gb * expM - 0.5) * con + 0.5;
+            const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+
+            let r8 = lutR[lutM[Math.max(0, Math.min(255, Math.round(r * 255)))]];
+            let g8 = lutG[lutM[Math.max(0, Math.min(255, Math.round(g * 255)))]];
+            let b8 = lutB[lutM[Math.max(0, Math.min(255, Math.round(b * 255)))]];
+
+            // Secondary Skin Mask Protection: keep skin tone locked onto healthy warm skin line!
+            if (protectSkin && sm > 0.02) {
+              let sr = ((rawData[i] / 255) * 1.12 * expM - 0.5) * Math.min(1.22, con) + 0.5;
+              let sg = ((rawData[i + 1] / 255) * 0.98 * expM - 0.5) * Math.min(1.22, con) + 0.5;
+              let sb = ((rawData[i + 2] / 255) * 0.86 * expM - 0.5) * Math.min(1.22, con) + 0.5;
+              const sl = 0.2126 * sr + 0.7152 * sg + 0.0722 * sb;
+              const sSat = Math.min(1.25, Math.max(0.95, sat));
+              sr = sl + (sr - sl) * sSat; sg = sl + (sg - sl) * sSat; sb = sl + (sb - sl) * sSat;
+              const pr8 = lutM[Math.max(0, Math.min(255, Math.round(sr * 255)))];
+              const pg8 = lutM[Math.max(0, Math.min(255, Math.round(sg * 255)))];
+              const pb8 = lutM[Math.max(0, Math.min(255, Math.round(sb * 255)))];
+              const blend = Math.min(1, sm * 0.92);
+              r8 = Math.round(r8 * (1 - blend) + pr8 * blend);
+              g8 = Math.round(g8 * (1 - blend) + pg8 * blend);
+              b8 = Math.round(b8 * (1 - blend) + pb8 * blend);
+            }
+
+            bR[r8]++; bG[g8]++; bB[b8]++;
+            const l8 = 0.2126 * r8 + 0.7152 * g8 + 0.0722 * b8;
+            if (l8 <= 2) clipB++;
+            if (l8 >= 253) clipW++;
+            if ((x & 3) === 0 && (y & 3) === 0) vecSamples.push(r8, g8, b8, sm > 0.25 ? 1 : 0);
+
+            if (showMask && sm > 0.15) {
+              dst[i] = Math.min(255, Math.round(r8 * 0.45 + 251 * 0.55));
+              dst[i + 1] = Math.min(255, Math.round(g8 * 0.45 + 191 * 0.55));
+              dst[i + 2] = Math.min(255, Math.round(b8 * 0.45 + 36 * 0.55));
+              dst[i + 3] = 255;
+            } else if (x < splitX) {
+              dst[i] = rawData[i]; dst[i + 1] = rawData[i + 1]; dst[i + 2] = rawData[i + 2]; dst[i + 3] = 255;
+            } else {
+              dst[i] = r8; dst[i + 1] = g8; dst[i + 2] = b8; dst[i + 3] = 255;
+            }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+
+        if (wipePct > 0 && wipePct < 100) {
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, PH); ctx.stroke();
+          ctx.beginPath(); ctx.arc(splitX, PH / 2, 10, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff"; ctx.fill();
+          ctx.fillStyle = "#0f172a"; ctx.font = "700 10px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("↔", splitX, PH / 2 + 3.5);
+        }
+        ctx.font = "600 9.5px ui-monospace, monospace";
+        if (wipePct >= 14) {
+          ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(8, 8, 80, 16);
+          ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "left"; ctx.fillText("BEFORE (RAW)", 13, 19);
+        }
+        if (wipePct <= 86) {
+          ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(PW - 94, 8, 86, 16);
+          ctx.fillStyle = "#34d399"; ctx.textAlign = "right"; ctx.fillText("AFTER (GRADED)", PW - 13, 19);
+        }
+
+        // Draw Live RGB Histogram
+        const hctx = histCv.getContext("2d"), hw = histCv.width, hh = histCv.height;
+        hctx.clearRect(0, 0, hw, hh);
+        let maxB = 1;
+        for (let k = 4; k < 252; k++) maxB = Math.max(maxB, bR[k], bG[k], bB[k]);
+        hctx.globalCompositeOperation = "screen";
+        [[bR, "rgba(239,68,68,0.65)"], [bG, "rgba(34,197,94,0.65)"], [bB, "rgba(59,130,246,0.72)"]].forEach(([bins, col]) => {
+          hctx.beginPath(); hctx.moveTo(0, hh);
+          for (let k = 0; k < 256; k++) hctx.lineTo((k / 255) * hw, hh - Math.min(1, bins[k] / (maxB * 1.1)) * (hh - 6));
+          hctx.lineTo(hw, hh); hctx.closePath(); hctx.fillStyle = col; hctx.fill();
+        });
+        hctx.globalCompositeOperation = "source-over";
+
+        const tot = PW * PH;
+        const pB = (clipB / tot) * 100, pW = (clipW / tot) * 100;
+        if (pB > 2 || pW > 2) {
+          clipInfo.textContent = `Clip B:${pB.toFixed(0)}% W:${pW.toFixed(0)}%`;
+          clipInfo.style.color = "#f87171";
+        } else {
+          clipInfo.textContent = "Clean Range";
+          clipInfo.style.color = "#34d399";
+        }
+
+        // Draw Live Vectorscope with Skin Tone Line
+        drawGrdVectorscope(vecSamples);
+
+        // Draw Stage 3 Curve Canvas
+        const cctx = curveCv.getContext("2d"), cw = curveCv.width, ch = curveCv.height;
+        const pL = 10, pR = 10, pT = 8, pB2 = 10, gw = cw - pL - pR, gh = ch - pT - pB2;
+        cctx.clearRect(0, 0, cw, ch);
+        cctx.strokeStyle = "rgba(255,255,255,0.18)"; cctx.setLineDash([3, 3]); cctx.lineWidth = 1;
+        cctx.beginPath(); cctx.moveTo(pL, pT + gh); cctx.lineTo(pL + gw, pT); cctx.stroke();
+        cctx.setLineDash([]);
+
+        const luts = { m: lutM, r: lutR, g: lutG, b: lutB };
+        ["r", "g", "b", "m"].filter((c) => c !== activeCh).concat([activeCh]).forEach((c) => {
+          const act = c === activeCh, lut = luts[c];
+          cctx.beginPath();
+          for (let k = 0; k < 256; k++) {
+            const x = pL + (k / 255) * gw, y = pT + gh - (lut[k] / 255) * gh;
+            if (k === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+          }
+          cctx.strokeStyle = CH_COL[c]; cctx.globalAlpha = act ? 1 : 0.35; cctx.lineWidth = act ? 2.4 : 1.3; cctx.stroke(); cctx.globalAlpha = 1;
+        });
+
+        curves[activeCh].forEach((val, idx) => {
+          const x = pL + (XS[idx] / 255) * gw, y = pT + gh - (val / 255) * gh;
+          cctx.beginPath(); cctx.arc(x, y, 5, 0, Math.PI * 2);
+          cctx.fillStyle = CH_COL[activeCh]; cctx.fill();
+          cctx.strokeStyle = "#0f172a"; cctx.lineWidth = 1.8; cctx.stroke();
+        });
+      }
+
+      skinBtn.addEventListener("click", () => {
+        protectSkin = !protectSkin;
+        skinBtn.textContent = protectSkin ? "🛡️ Protect Skin Mask: ON" : "🛡️ Protect Skin Mask: OFF";
+        skinBtn.style.background = protectSkin ? "#10b981" : "var(--surface-2)";
+        skinBtn.style.color = protectSkin ? "#052e16" : "var(--muted)";
+        skinBtn.style.border = protectSkin ? "none" : "1px solid var(--border)";
+        renderGrade();
+      });
+      showMaskCb.addEventListener("change", renderGrade);
+
+      let wipeDrag = false;
+      function setWipe(e) {
+        const r = photoCv.getBoundingClientRect();
+        wipeSl.value = Math.max(0, Math.min(100, Math.round(((e.clientX - r.left) / r.width) * 100)));
+        renderGrade();
+      }
+      photoCv.addEventListener("pointerdown", (e) => { wipeDrag = true; photoCv.setPointerCapture(e.pointerId); setWipe(e); });
+      photoCv.addEventListener("pointermove", (e) => { if (wipeDrag) setWipe(e); });
+      photoCv.addEventListener("pointerup", () => { wipeDrag = false; });
+
+      let cDrag = -1;
+      function cCoord(e) {
+        const r = curveCv.getBoundingClientRect(), pL = 10, pR = 10, pT = 8, pB2 = 10;
+        const gw = curveCv.width - pL - pR, gh = curveCv.height - pT - pB2;
+        const x = ((e.clientX - r.left) / r.width) * curveCv.width;
+        const y = ((e.clientY - r.top) / r.height) * curveCv.height;
+        return { x, valY: Math.max(0, Math.min(255, Math.round(((pT + gh - y) / gh) * 255))), pL, gw };
+      }
+      curveCv.addEventListener("pointerdown", (e) => {
+        const { x, valY, pL, gw } = cCoord(e);
+        let best = 0, bestD = 1e9;
+        for (let i = 0; i < 5; i++) { const d = Math.abs(x - (pL + (XS[i] / 255) * gw)); if (d < bestD) { bestD = d; best = i; } }
+        cDrag = best; curveCv.setPointerCapture(e.pointerId); curves[activeCh][cDrag] = valY; renderGrade();
+      });
+      curveCv.addEventListener("pointermove", (e) => { if (cDrag < 0) return; curves[activeCh][cDrag] = cCoord(e).valY; renderGrade(); });
+      curveCv.addEventListener("pointerup", () => { cDrag = -1; });
+
+      [slTemp, slTint, slExp, slCon, slSat, wipeSl].forEach((el) => el.addEventListener("input", renderGrade));
+
+      document.querySelectorAll(".grd-ch").forEach((b) => b.addEventListener("click", () => {
+        activeCh = b.dataset.ch;
+        document.querySelectorAll(".grd-ch").forEach((x) => {
+          const act = x.dataset.ch === activeCh, col = CH_COL[x.dataset.ch];
+          x.style.background = act ? col : "transparent"; x.style.color = act ? "#0f172a" : col; x.style.borderColor = act ? col : "var(--border)";
+        });
+        renderGrade();
+      }));
+
+      const LOOKS = {
+        raw:        { temp: 0,   tint: 0,   exp: 0,     con: 1.0,  sat: 100, c: { m: [0,64,128,192,255], r: [0,64,128,192,255], g: [0,64,128,192,255], b: [0,64,128,192,255] } },
+        neutral:    { temp: 12,  tint: 14,  exp: 0.15,  con: 1.25, sat: 118, c: { m: [0,50,128,206,255], r: [0,64,128,192,255], g: [0,64,128,192,255], b: [0,64,128,192,255] } },
+        tealorange: { temp: 14,  tint: 8,   exp: 0.25,  con: 1.25, sat: 132, c: { m: [0,44,128,212,255], r: [0,58,130,204,255], g: [0,64,128,192,255], b: [12,82,126,174,238] } },
+        golden:     { temp: 42,  tint: 16,  exp: 0.25,  con: 1.20, sat: 126, c: { m: [10,54,132,210,252], r: [0,68,136,204,255], g: [0,64,128,192,255], b: [0,52,114,170,230] } },
+        moody:      { temp: -34, tint: 6,   exp: -0.15, con: 1.35, sat: 88,  c: { m: [0,40,120,200,248], r: [0,56,120,186,248], g: [0,64,126,192,252], b: [10,76,138,202,255] } },
+        matte:      { temp: 22,  tint: 10,  exp: 0.10,  con: 1.10, sat: 92,  c: { m: [32,62,130,202,240], r: [8,66,132,196,248], g: [4,64,128,190,244], b: [14,72,124,180,236] } },
+      };
+
+      document.querySelectorAll(".grd-preset").forEach((b) => b.addEventListener("click", () => {
+        const L = LOOKS[b.dataset.id];
+        slTemp.value = L.temp; slTint.value = L.tint; slExp.value = L.exp; slCon.value = L.con; slSat.value = L.sat;
+        curves = { m: L.c.m.slice(), r: L.c.r.slice(), g: L.c.g.slice(), b: L.c.b.slice() };
+        document.querySelectorAll(".grd-preset").forEach((x) => {
+          const act = x === b;
+          x.style.background = act ? "var(--accent)" : "var(--surface-2)";
+          x.style.color = act ? "#ffffff" : "var(--muted)";
+          x.style.borderColor = act ? "var(--accent)" : "var(--border)";
+          x.style.fontWeight = act ? "600" : "400";
+        });
+        renderGrade();
+      }));
+
+      renderGrade();
+    })();
+  </script>
 
   <script>
     (function () {
