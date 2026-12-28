@@ -1,0 +1,3654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color, Color Groups &amp; Color Grading — Interactive Guide</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2430;
+      --border: #2c3345;
+      --text: #eef1f7;
+      --muted: #98a2b8;
+      --accent: #6c8cff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    header.hero {
+      margin-bottom: 44px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 16px;
+    }
+
+    section.lesson {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lesson-num {
+      font-size: 13px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent);
+      background: rgba(108, 140, 255, 0.12);
+      border: 1px solid rgba(108, 140, 255, 0.25);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+
+    .concept-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .concept-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .concept-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Interactive Panels */
+    .schema-box {
+      background: #12151d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .schema-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .schema-step {
+      margin-bottom: 22px;
+    }
+
+    .schema-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .schema-step-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .schema-step-label span.sub {
+      font-weight: 400;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    /* Visible Spectrum Line */
+    .spectrum-line-wrap {
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    input[type="range"].spectrum-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 24px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(
+        to right,
+        #4b0082 0%,
+        #5e2bff 12%,
+        #0055ff 24%,
+        #00d4ff 38%,
+        #00e64d 52%,
+        #ffe600 68%,
+        #ff7b00 82%,
+        #e60000 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    input[type="range"].spectrum-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--spectrum-color, #0055ff);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+
+    input[type="range"].spectrum-slider::-moz-range-thumb {
+      width: 24px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--spectrum-color, #0055ff);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+
+    .wavelength-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
+    }
+
+    /* Two-column below spectrum line: Hue Circle (left) + Color Spaces (right) */
+    .wheel-gamut-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.9fr) minmax(290px, 1.15fr);
+      gap: 24px;
+      align-items: start;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .wheel-gamut-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .sub-panel h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .sub-panel p.desc {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .canvas-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas.interactive-canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .wheel-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .gamut-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .gamut-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 140ms, border-color 140ms, background 140ms;
+    }
+
+    .gamut-pill.off {
+      opacity: 0.42;
+    }
+
+    .gamut-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* Saturation x Value Square */
+    .sv-workspace {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.25fr) minmax(220px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .sv-workspace {
+        grid-template-columns: 1fr;
+      }
+      section.lesson {
+        padding: 20px;
+      }
+    }
+
+    .sv-diagram {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      grid-template-rows: auto 1fr auto;
+      gap: 8px 10px;
+      align-items: center;
+    }
+
+    .axis-x {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .axis-x strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .axis-y {
+      grid-column: 1;
+      grid-row: 2;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      font-size: 12px;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .axis-y strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .sv-square {
+      grid-column: 2;
+      grid-row: 2;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 320px;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: hsl(215, 100%, 50%);
+      background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0), #000000),
+        linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+      user-select: none;
+    }
+
+    .corner-tag {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+      letter-spacing: 0.02em;
+    }
+
+    .corner-tl {
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #111;
+    }
+
+    .corner-ml {
+      top: 50%;
+      left: 8px;
+      transform: translateY(-50%);
+      background: rgba(128, 128, 128, 0.85);
+      color: #fff;
+    }
+
+    .corner-tr {
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .corner-bl {
+      bottom: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
+      backdrop-filter: blur(4px);
+    }
+
+    .corner-br {
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
+      backdrop-filter: blur(4px);
+    }
+
+    .guide-v,
+    .guide-h {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .guide-v {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1px dashed rgba(255, 255, 255, 0.85);
+      mix-blend-mode: difference;
+    }
+
+    .guide-h {
+      left: 0;
+      right: 0;
+      height: 1px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.85);
+      mix-blend-mode: difference;
+    }
+
+    .sv-cursor {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .axis-caption {
+      grid-column: 2;
+      grid-row: 3;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .readout-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 10px;
+    }
+
+    .swatch-box {
+      border-radius: 8px;
+      height: 76px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch-box span {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+    }
+
+    .metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 92px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .metric label {
+      color: var(--muted);
+    }
+
+    .metric output {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .metric-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 40ms linear;
+    }
+
+    .hex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .hex-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .state-badge {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .state-badge strong {
+      color: var(--text);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 120ms, color 120ms, background 120ms;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(108, 140, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">Visual Color Theory</div>
+      <h1>Color, Color Groups &amp; Color Grading</h1>
+      <p>
+        An interactive guide to understanding how color works—from the visible light spectrum
+        and color spaces to Hue, Saturation, Value, color groups, and color grading.
+      </p>
+    </header>
+
+    <!-- SECTION 1: HUE, VISIBLE SPECTRUM, COLOR SPACES & HSV -->
+    <section class="lesson" id="hue-saturation-value">
+      <div class="lesson-header">
+        <span class="lesson-num">01</span>
+        <h2>Hue, Spectrum, Color Spaces, HSV &amp; Chroma</h2>
+      </div>
+      <p style="margin: 0; color: var(--muted);">
+        Color starts with light: the <strong>visible spectrum</strong> is a continuous line of
+        wavelengths from ~380 nm (violet) to ~700 nm (red). Artists and colorists wrap that
+        spectrum into a <strong>Hue Circle</strong>, while displays and cameras capture subsets
+        of what the human eye can see inside standardized <strong>Color Spaces</strong>.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h3>Hue</h3>
+          <p>
+            The base color on the visible spectrum (or <code>0°–360°</code> on the hue circle,
+            where magenta bridges violet and red).
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Saturation (Purity)</h3>
+          <p>
+            How pure or intense the hue is. At <code>0%</code> (left edge), color purity is
+            completely removed, leaving the <strong>White → Gray → Black</strong> ramp.
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Value (Brightness)</h3>
+          <p>
+            How much light is in the color. At <code>100%</code> (top), brightness is at full
+            strength; at <code>0%</code> (bottom), there is no light → pure <strong>Black</strong>.
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Chroma</h3>
+          <p>
+            Absolute colorfulness measured from the <strong>neutral gray baseline (0)</strong>
+            at the same lightness—peaking at a different brightness for every hue.
+          </p>
+        </div>
+      </div>
+
+      <!-- PART A: VISIBLE SPECTRUM LINE + HUE CIRCLE (LEFT) + COLOR SPACES (RIGHT) -->
+      <div class="schema-box" aria-label="Visible spectrum, Hue circle, and Color Spaces">
+        <div class="schema-step">
+          <div class="schema-step-label">
+            <span>Step 1 — Hue as a Line: The Visible Light Spectrum</span>
+            <span class="sub" id="spectrumLabel">465 nm · Blue (215°)</span>
+          </div>
+          <div class="spectrum-line-wrap">
+            <input
+              id="spectrumSlider"
+              class="spectrum-slider"
+              type="range"
+              min="380"
+              max="700"
+              value="465"
+              aria-label="Visible spectrum wavelength in nanometers"
+            />
+            <div class="wavelength-ticks">
+              <span>380 nm (Violet)</span>
+              <span>450 nm (Blue)</span>
+              <span>500 nm (Cyan)</span>
+              <span>540 nm (Green)</span>
+              <span>580 nm (Yellow)</span>
+              <span>620 nm (Orange)</span>
+              <span>700 nm (Red)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel-gamut-grid">
+          <!-- Left: Hue Circle -->
+          <div class="sub-panel">
+            <h3>Hue Circle (Color Wheel)</h3>
+            <p class="desc">
+              Wrapping the visible line into 360° connects red and violet through
+              <strong>magenta / purple</strong> (non-spectral hues). Click or drag the ring.
+            </p>
+            <div class="canvas-center">
+              <canvas id="hueWheel" class="interactive-canvas" width="240" height="240" style="cursor: pointer;"></canvas>
+            </div>
+            <div class="wheel-note" id="wheelReadout">Hue: 215° · Blue (synced with HSV square below)</div>
+          </div>
+
+          <!-- Right: CIE 1931 Color Spaces -->
+          <div class="sub-panel">
+            <h3>Color Spaces vs. Human Eye (CIE 1931)</h3>
+            <p class="desc">
+              The horseshoe is all chromaticities visible to the <strong>human eye</strong>.
+              Each triangle shows the gamut a standard can reproduce.
+            </p>
+            <div class="canvas-center">
+              <canvas id="cieCanvas" class="interactive-canvas" width="340" height="275"></canvas>
+            </div>
+            <div class="gamut-toggles" id="gamutToggles">
+              <button type="button" class="gamut-pill" data-space="eye">
+                <span class="gamut-swatch" style="background: #94a3b8;"></span>
+                Human Eye
+              </button>
+              <button type="button" class="gamut-pill" data-space="acesAp0">
+                <span class="gamut-swatch" style="background: #c084fc;"></span>
+                ACES AP0
+              </button>
+              <button type="button" class="gamut-pill" data-space="acesCg">
+                <span class="gamut-swatch" style="background: #f472b6;"></span>
+                ACEScg (AP1)
+              </button>
+              <button type="button" class="gamut-pill" data-space="rec2020">
+                <span class="gamut-swatch" style="background: #38bdf8;"></span>
+                Rec. 2020
+              </button>
+              <button type="button" class="gamut-pill off" data-space="adobeRgb">
+                <span class="gamut-swatch" style="background: #34d399;"></span>
+                Adobe RGB
+              </button>
+              <button type="button" class="gamut-pill" data-space="p3">
+                <span class="gamut-swatch" style="background: #facc15;"></span>
+                DCI-P3
+              </button>
+              <button type="button" class="gamut-pill" data-space="rec709">
+                <span class="gamut-swatch" style="background: #ffffff;"></span>
+                Rec. 709 / sRGB
+              </button>
+            </div>
+            <div id="gamutInfo" style="margin-top: 10px; font-size: 12px; color: var(--muted); min-height: 34px;">
+              Click or hover any color space to compare its gamut against the human eye.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: SATURATION x VALUE SQUARE -->
+      <div class="schema-box" aria-label="Saturation and Value square">
+        <div class="schema-step">
+          <div class="schema-step-label">
+            <span>Step 2 — Adjust Saturation &amp; Value in the Square</span>
+            <span class="sub">Drag anywhere inside the square</span>
+          </div>
+
+          <div class="sv-workspace">
+            <div class="sv-diagram">
+              <div class="axis-x">
+                <span>White (0%)</span>
+                <strong>Saturation (Purity) &rarr;</strong>
+                <span>Full Color (100%)</span>
+              </div>
+
+              <div class="axis-y">
+                <span>Black (0%)</span>
+                <strong>Value &rarr;</strong>
+                <span>Full (100%)</span>
+              </div>
+
+              <div class="sv-square" id="svSquare" role="slider" tabindex="0" aria-label="Saturation and Value square">
+                <!-- Fixed reference lines: 50% Value (128 pivot) & 50% Saturation -->
+                <div style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed rgba(250, 204, 21, 0.72); pointer-events: none;"></div>
+                <div style="position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed rgba(244, 114, 182, 0.72); pointer-events: none;"></div>
+                <span style="position: absolute; right: 6px; top: calc(50% - 15px); font-size: 10px; font-family: ui-monospace, monospace; background: rgba(0,0,0,0.58); color: #facc15; padding: 1px 5px; border-radius: 4px; pointer-events: none;">128 (50% Val)</span>
+                <span style="position: absolute; left: calc(50% + 4px); bottom: 6px; font-size: 10px; font-family: ui-monospace, monospace; background: rgba(0,0,0,0.58); color: #f472b6; padding: 1px 5px; border-radius: 4px; pointer-events: none;">50% Sat</span>
+                <span class="corner-tag corner-tl">White</span>
+                <span class="corner-tag corner-ml">Gray</span>
+                <span class="corner-tag corner-tr">Pure Hue</span>
+                <span class="corner-tag corner-bl">Black</span>
+                <span class="corner-tag corner-br">Black</span>
+                <div class="guide-v" id="guideV"></div>
+                <div class="guide-h" id="guideH"></div>
+                <div class="sv-cursor" id="svCursor"></div>
+              </div>
+
+              <div class="axis-caption">
+                <span>Left edge = White &rarr; Gray &rarr; Black (0% sat)</span>
+                <span>Bottom = Black (0% value)</span>
+              </div>
+            </div>
+
+            <div class="readout-panel">
+              <div class="swatch-row">
+                <div class="swatch-box" id="resultSwatch">
+                  <span>Result Color</span>
+                </div>
+                <div class="swatch-box" id="pureHueSwatch">
+                  <span>Hue</span>
+                </div>
+              </div>
+
+              <div class="metrics">
+                <div class="metric">
+                  <label>Hue</label>
+                  <div class="metric-bar"><div class="metric-bar-fill" id="barH"></div></div>
+                  <output id="outH">215°</output>
+                </div>
+                <div class="metric">
+                  <label>Saturation</label>
+                  <div class="metric-bar"><div class="metric-bar-fill" id="barS"></div></div>
+                  <output id="outS">75%</output>
+                </div>
+                <div class="metric">
+                  <label>Value</label>
+                  <div class="metric-bar"><div class="metric-bar-fill" id="barV"></div></div>
+                  <output id="outV">85%</output>
+                </div>
+              </div>
+
+              <div class="hex-row">
+                <span style="color: var(--muted);">Output</span>
+                <span class="hex-code" id="outHex">#3675D9</span>
+              </div>
+
+              <div class="state-badge" id="stateNote"></div>
+
+              <div class="presets">
+                <button class="preset-btn" type="button" data-s="100" data-v="100">Pure Hue</button>
+                <button class="preset-btn" type="button" data-s="0" data-v="100">White</button>
+                <button class="preset-btn" type="button" data-s="0" data-v="50">Gray</button>
+                <button class="preset-btn" type="button" data-s="100" data-v="0">Black</button>
+                <button class="preset-btn" type="button" data-s="25" data-v="96">Pastel</button>
+                <button class="preset-btn" type="button" data-s="80" data-v="35">Deep Shade</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART C: CHROMA & LIGHTNESS ACROSS THE 360° HUE WHEEL -->
+      <div class="schema-box" id="chroma-card" aria-label="Understanding Chroma across Hue degrees and Lightness">
+        <div class="schema-step" style="margin-bottom: 14px;">
+          <div class="schema-step-label">
+            <span>Step 3 — Chroma vs. Lightness Across Hue Degrees (0°–360°)</span>
+            <span class="sub" id="chromaLightLabel">Lightness: 63% · Sweep Hue: 120° Green</span>
+          </div>
+          <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--muted);">
+            <strong>Chroma</strong> is a color's absolute distance from the <strong>neutral gray baseline (Chroma = 0)</strong>
+            at the same lightness. Sweep the <strong>Hue (0°–360°)</strong> slider or toggle the 8 reference hues to see
+            how peak lightness shifts like a wave: hues containing <strong>Green</strong> (Yellow 60°, Green 120°, Cyan 180°)
+            peak high (~87–97%), while <strong>Blue / Violet / Red</strong> peak darker (~45–63%).
+          </p>
+
+          <!-- Live Hue Sweep Control -->
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+            <label for="chromaHueSlider" style="font-size: 12.5px; color: var(--muted); white-space: nowrap;">
+              Sweep Hue (0°–360°)
+            </label>
+            <input
+              id="chromaHueSlider"
+              type="range"
+              min="0"
+              max="360"
+              value="120"
+              style="flex: 1; min-width: 180px; height: 14px; border-radius: 999px; cursor: pointer; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%));"
+              aria-label="Sweep Hue angle from 0 to 360 degrees"
+            />
+            <span id="sweepPeakBadge" style="font-size: 12px; font-family: ui-monospace, monospace; color: var(--text); white-space: nowrap;">
+              120° → Peak at L 87% (C 0.29)
+            </span>
+          </div>
+
+          <!-- Shared Lightness Control -->
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+            <label for="chromaLightSlider" style="font-size: 12.5px; color: var(--muted); white-space: nowrap;">
+              Shared Lightness (L)
+            </label>
+            <input
+              id="chromaLightSlider"
+              type="range"
+              min="1"
+              max="99"
+              value="63"
+              style="flex: 1; min-width: 180px; accent-color: var(--accent); cursor: pointer;"
+              aria-label="Shared perceptual lightness"
+            />
+            <div class="presets">
+              <button class="preset-btn" type="button" id="chromaModeRYB">R · Y · B</button>
+              <button class="preset-btn" type="button" id="chromaModeAll">All 8 Hues</button>
+            </div>
+          </div>
+
+          <!-- Toggle pills for 8 hues around 360° -->
+          <div class="gamut-toggles" id="chromaHueToggles" style="margin-top: 0; margin-bottom: 14px;"></div>
+
+          <!-- Interactive Chroma vs. Lightness Curve Chart -->
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 10px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--muted);">
+              <span><strong style="color: var(--text);">Chroma vs. Lightness Curves</strong> — drag on the graph to scrub Lightness</span>
+              <span>Base line (Chroma = 0) = <strong style="color: var(--text);">Black &rarr; Gray &rarr; White</strong></span>
+            </div>
+            <canvas id="chromaCurveCanvas" width="840" height="225" style="width: 100%; height: auto; display: block; cursor: ew-resize; touch-action: none;"></canvas>
+          </div>
+
+          <div id="chromaGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px;">
+            <!-- Populated dynamically for active hues -->
+          </div>
+
+          <div style="margin-top: 16px; background: rgba(108, 140, 255, 0.08); border: 1px solid rgba(108, 140, 255, 0.28); border-radius: 10px; padding: 14px 16px; font-size: 13px; color: var(--muted); line-height: 1.55;">
+            <div style="color: var(--text); font-weight: 600; margin-bottom: 6px;">
+              Key Takeaway — Why Chroma Matters in Practice
+            </div>
+            <p style="margin: 0 0 8px;">
+              <strong>Chroma</strong> measures how far a color stands out from neutral gray, while
+              <strong>lighting (Lightness)</strong> and the <strong>Color Space</strong> set the maximum
+              height it can reach for a given <strong>Hue</strong>.
+            </p>
+            <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;">
+              <li><strong style="color: var(--text);">Open scale across Color Spaces:</strong> Chroma does not cap at <code>1.0</code>—in <strong>sRGB / Rec. 709</strong> it tops out around <code>~0.32</code>, while wider gamuts like <strong>DCI-P3</strong> and <strong>Rec. 2020</strong> raise that ceiling.</li>
+              <li><strong style="color: var(--text);">Lighting &amp; Exposure:</strong> Underexposed shadows and blown-out highlights always collapse Chroma toward <code>0</code> (colorless black or washed-out white).</li>
+              <li><strong style="color: var(--text);">Grading per Hue:</strong> Darkening Yellow kills its vividness (turning olive), whereas brightening Blue washes it out—so exposure and hue choices always interact.</li>
+            </ul>
+          </div>
+
+          <!-- Practical 2-Photo Example: 360° Auto Hue vs. Luma + Saturation / Vibrance Curve -->
+          <div style="margin-top: 18px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px;">
+            <div class="schema-step-label" style="margin-bottom: 8px;">
+              <span>Practical Example — 360° Auto Hue vs. Luma &amp; Saturation / Vibrance</span>
+              <span class="sub" id="blueExpLabel">Global: +1.5 EV · Auto 360° Luma · Vibrance: +20%</span>
+            </div>
+            <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">
+              In color grading, Chroma is controlled by three main tools: <strong>(1) Saturation / Vibrance (Hue vs. Sat)</strong>
+              to push intensity at the current brightness, <strong>(2) Hue vs. Luma / Color Density</strong> to keep each hue near
+              its peak Chroma lightness, and <strong>(3) Exposure / Highlight Roll-off</strong>. Drag <strong>Global Exposure</strong>
+              below to watch the <strong>360° Hue vs. Luma curve</strong> automatically adapt across <em>every</em> hue—and adjust
+              <strong>Saturation vs. Vibrance</strong> on top.
+            </p>
+
+            <!-- Controls: Global Exposure + Saturation/Vibrance -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 12px;">
+              <div style="background: #12151d; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
+                  <span style="color: var(--muted);">Global Exposure (A &amp; B)</span>
+                  <strong id="valGlobalEv" style="font-family: ui-monospace, monospace;">+1.5 EV</strong>
+                </div>
+                <input id="blueExpSlider" type="range" min="-1.4" max="2.0" step="0.05" value="1.5" style="width: 100%; accent-color: var(--accent); cursor: pointer;" />
+                <div class="presets" style="margin-top: 8px;">
+                  <button class="preset-btn hvl-preset" type="button" data-g="-1.2">Dark (-1.2)</button>
+                  <button class="preset-btn hvl-preset" type="button" data-g="0">0 EV</button>
+                  <button class="preset-btn hvl-preset" type="button" data-g="1.5">Bright (+1.5)</button>
+                </div>
+              </div>
+
+              <div style="background: #12151d; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px;">
+                  <span style="color: #f472b6;">Hue vs. Sat / Vibrance (B)</span>
+                  <strong id="valSatBoost" style="font-family: ui-monospace, monospace; color: #f472b6;">+20%</strong>
+                </div>
+                <input id="satBoostSlider" type="range" min="-60" max="80" step="2" value="20" style="width: 100%; accent-color: #ec4899; cursor: pointer;" />
+                <div class="presets" style="margin-top: 8px;">
+                  <button class="preset-btn sat-mode-btn" type="button" data-mode="vibrance" style="border-color: #ec4899; color: var(--text);">Vibrance (Smart)</button>
+                  <button class="preset-btn sat-mode-btn" type="button" data-mode="saturation">Saturation (Uniform)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Dual Curve Strip: 360° Auto Hue vs. Luma (solid white) + Hue vs. Sat / Vibrance (dashed pink) -->
+            <div style="background: #12151d; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                <span>
+                  <strong style="color: #ffffff;">— Auto 360° Hue vs. Luma</strong> &nbsp;·&nbsp;
+                  <strong style="color: #f472b6;">- - Hue vs. Sat / Vibrance</strong>
+                </span>
+                <span id="hvlStatusText">Auto-adapting all 360° hues to protect peak Chroma</span>
+              </div>
+              <canvas id="hvlCurveCanvas" width="800" height="94" style="width: 100%; height: auto; display: block; border-radius: 6px;"></canvas>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <!-- Photo A: Global Exposure Only -->
+              <div style="background: #12151d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+                <canvas id="photoGlobal" width="380" height="220" style="width: 100%; height: auto; display: block;"></canvas>
+                <div style="padding: 12px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <strong style="font-size: 13px;">A. Global Exposure Only (Flat Curves)</strong>
+                    <span id="badgeA" style="font-size: 11px; font-family: ui-monospace, monospace; color: #f87171;">Blue Washed Out</span>
+                  </div>
+                  <div style="font-size: 11.5px; font-family: ui-monospace, monospace; color: var(--muted); display: flex; justify-content: space-between; gap: 6px;">
+                    <span id="statA">B:— · R:— · G:— · Y:—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Photo B: Exposure + Auto 360° Hue vs. Luma + Sat/Vibrance -->
+              <div style="background: #12151d; border: 1px solid rgba(108, 140, 255, 0.45); border-radius: 10px; overflow: hidden;">
+                <canvas id="photoProtected" width="380" height="220" style="width: 100%; height: auto; display: block;"></canvas>
+                <div style="padding: 12px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <strong style="font-size: 13px;">B. + 360° Hue vs. Luma &amp; Vibrance</strong>
+                    <span id="badgeB" style="font-size: 11px; font-family: ui-monospace, monospace; color: #34d399;">Full-Spectrum Chroma</span>
+                  </div>
+                  <div style="font-size: 11.5px; font-family: ui-monospace, monospace; color: var(--muted); display: flex; justify-content: space-between; gap: 6px;">
+                    <span id="statB">B:— · R:— · G:— · Y:—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART D: STEP 4 — READING A COLOR HISTOGRAM (VALUE, CONTRAST & SATURATION) -->
+      <div class="schema-box" id="histogram-card" aria-label="Reading a Color Histogram">
+        <div class="schema-step" style="margin-bottom: 0;">
+          <div class="schema-step-label">
+            <span>Step 4 — Reading a Color Histogram: Value, Contrast &amp; Saturation</span>
+            <span class="sub" id="histStatusLabel">Balanced · Healthy Spread</span>
+          </div>
+          <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--muted);">
+            A <strong>histogram</strong> maps every pixel along the horizontal <strong>Value (Brightness)</strong> axis,
+            from <code>0%</code> (Black) on the left to <code>100%</code> (White) on the right. Reading its shape tells
+            you three core properties immediately:
+          </p>
+
+          <div class="concept-grid" style="margin: 0 0 16px;">
+            <div class="concept-card" style="padding: 12px 14px;">
+              <h3 style="font-size: 13.5px;">Value (Position &larr; &rarr;)</h3>
+              <p style="font-size: 12.5px;">
+                Where the bulk of the graph sits horizontally. Shifting left darkens the image (shadows/blacks); shifting
+                right brightens it toward white.
+              </p>
+            </div>
+            <div class="concept-card" style="padding: 12px 14px;">
+              <h3 style="font-size: 13.5px;">Contrast (Width / Spread)</h3>
+              <p style="font-size: 12.5px;">
+                <strong>Contrast</strong> is the distance between the darkest and brightest tones. A narrow mountain in
+                the middle = <strong>low contrast</strong> (flat/washed); stretched edge-to-edge = <strong>high contrast</strong> (punchy).
+              </p>
+            </div>
+            <div class="concept-card" style="padding: 12px 14px;">
+              <h3 style="font-size: 13.5px;">Saturation (R / G / B Split)</h3>
+              <p style="font-size: 12.5px;">
+                At <code>0%</code> Saturation (B&amp;W), the Red, Green, and Blue histograms merge into one gray curve.
+                Raising Saturation pulls <strong>R, G, and B apart</strong>—and can clip a single color channel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Presets + Mode toggle -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+            <div class="presets">
+              <button class="preset-btn hist-preset" type="button" data-val="0" data-con="1.0" data-sat="100" style="border-color: var(--accent); color: var(--text);">Balanced</button>
+              <button class="preset-btn hist-preset" type="button" data-val="0" data-con="0.42" data-sat="100">Low Contrast (Flat)</button>
+              <button class="preset-btn hist-preset" type="button" data-val="0" data-con="1.85" data-sat="100">High Contrast</button>
+              <button class="preset-btn hist-preset" type="button" data-val="0" data-con="1.0" data-sat="0">0% Sat (B&amp;W Merge)</button>
+              <button class="preset-btn hist-preset" type="button" data-val="0.2" data-con="1.05" data-sat="180">High Sat (RGB Split)</button>
+              <button class="preset-btn hist-preset" type="button" data-val="1.4" data-con="1.1" data-sat="100">Overexposed</button>
+            </div>
+            <div class="presets">
+              <button class="preset-btn hist-mode-btn" type="button" data-mode="rgb" style="border-color: var(--accent); color: var(--text);">RGB + Luma</button>
+              <button class="preset-btn hist-mode-btn" type="button" data-mode="luma">Luma Only</button>
+            </div>
+          </div>
+
+          <!-- 3 Sliders: Value, Contrast, Saturation -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span style="color: var(--muted);">Exposure (&times; R, G, B)</span>
+                <strong id="histExpVal" style="font-family: ui-monospace, monospace;">0.0 EV (&times;1.00)</strong>
+              </div>
+              <input id="histExpSlider" type="range" min="-1.8" max="2.0" step="0.05" value="0" style="width: 100%; accent-color: var(--accent); cursor: pointer;" />
+            </div>
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span style="color: var(--muted);">Contrast (Spread Width)</span>
+                <strong id="histConVal" style="font-family: ui-monospace, monospace;">1.00×</strong>
+              </div>
+              <input id="histConSlider" type="range" min="0.35" max="2.10" step="0.05" value="1.0" style="width: 100%; accent-color: var(--accent); cursor: pointer;" />
+            </div>
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span style="color: #f472b6;">Saturation (RGB Separation)</span>
+                <strong id="histSatVal" style="font-family: ui-monospace, monospace; color: #f472b6;">100%</strong>
+              </div>
+              <input id="histSatSlider" type="range" min="0" max="190" step="2" value="100" style="width: 100%; accent-color: #ec4899; cursor: pointer;" />
+            </div>
+          </div>
+
+          <!-- Image (left) + Live Histogram (right) -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch;">
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;">
+              <canvas id="histPhotoCanvas" width="380" height="220" style="width: 100%; height: auto; display: block;"></canvas>
+              <div style="padding: 10px 12px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <span id="histSpreadNote">Contrast Spread: —</span>
+                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text);">
+                  <input id="histClipOverlay" type="checkbox" style="accent-color: #ef4444;" />
+                  Clip Warning
+                </label>
+              </div>
+            </div>
+
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-family: ui-monospace, monospace;">
+                <span id="clipBlackBadge" style="color: var(--muted);">&#9650; Blacks Clipped: 0.0%</span>
+                <span id="clipWhiteBadge" style="color: var(--muted);">Whites Clipped: 0.0% &#9650;</span>
+              </div>
+              <canvas id="histGraphCanvas" width="420" height="175" style="width: 100%; height: auto; display: block; border-radius: 6px; background: #0e1118;"></canvas>
+              <div style="display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: 10.5px; font-family: ui-monospace, monospace; color: var(--muted);">
+                <span>0% Blacks</span>
+                <span>Shadows</span>
+                <span>50% Value</span>
+                <span>Highlights</span>
+                <span>100% Whites</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Red / Green / Blue Sample Trackers on Saturation x Value Squares -->
+          <div style="margin-top: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 12px;">
+              <strong style="color: var(--text);">Trajectories on the Saturation &times; Value Square</strong>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: ui-monospace, monospace; font-size: 11.5px;">
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #facc15;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#facc15" stroke-width="2" stroke-dasharray="4,3"/></svg>128 (50% Pivot)</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #f472b6;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#f472b6" stroke-width="2.5"/></svg>Exposure</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #a855f7;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#a855f7" stroke-width="2.5"/></svg>Contrast</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #22d3ee;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#22d3ee" stroke-width="2.5"/></svg>Saturation</span>
+              </div>
+            </div>
+            <div id="histRgbTrackers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART E: STEP 5 — COLOR TEMPERATURE (KELVIN) & WHITE BALANCE -->
+      <div class="schema-box" id="temperature-card" aria-label="Color Temperature and White Balance">
+        <div class="schema-step" style="margin-bottom: 0;">
+          <div class="schema-step-label">
+            <span>Step 5 — Color Temperature (Kelvin) &amp; White Balance (The Shared Gray Point)</span>
+            <span class="sub" id="tempLabel">6500 K · Daylight (D65 Neutral)</span>
+          </div>
+          <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--muted);">
+            Because every light source has its own color, it tints the entire scene—shifting the <strong>50% Gray Card</strong>
+            and every Red, Green, and Blue object along with it. <strong>White Balance</strong> (Temperature + Tint) is simply
+            the <em>opposite correction</em> that brings the gray card back to <strong>perfect neutral gray (<code>128, 128, 128</code>)</strong>,
+            restoring true colors everywhere.
+          </p>
+
+          <!-- 7 Real-World Raw Photo Scenarios + Neutralize Button -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+            <div class="presets">
+              <button class="preset-btn temp-preset" type="button" data-name="Candle (2200K)" data-ct="78" data-ci="0" style="border-color: var(--accent); color: var(--text);">Candle</button>
+              <button class="preset-btn temp-preset" type="button" data-name="Tungsten (3200K)" data-ct="50" data-ci="0">Tungsten</button>
+              <button class="preset-btn temp-preset" type="button" data-name="Sunlight (5200K)" data-ct="20" data-ci="0">Sunlight</button>
+              <button class="preset-btn temp-preset" type="button" data-name="Daylight D65" data-ct="0" data-ci="0">Daylight</button>
+              <button class="preset-btn temp-preset" type="button" data-name="Fluorescent Office" data-ct="10" data-ci="-72">Fluorescent Office</button>
+              <button class="preset-btn temp-preset" type="button" data-name="Cheap LED" data-ct="42" data-ci="-52">Cheap LED</button>
+              <button class="preset-btn temp-preset" type="button" data-name="Sunset Cast" data-ct="36" data-ci="58">Sunset Cast</button>
+            </div>
+            <button
+              id="neutralizeBtn"
+              type="button"
+              style="background: var(--accent); color: #ffffff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: opacity 120ms;"
+            >
+              &#10024; Neutralize to Perfect Gray
+            </button>
+          </div>
+          <div id="wbCorrectionBanner" style="display: none; margin-bottom: 12px; padding: 9px 12px; border-radius: 8px; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); font-size: 12.5px; color: #a7f3d0;"></div>
+
+          <!-- Temperature Correction Slider + Tint Correction Slider directly below -->
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
+                <span style="color: var(--muted);">Temperature Correction (<span style="color:#60a5fa;">&larr; Cool Blue</span> · <span style="color:#fb923c;">Warm Amber &rarr;</span>)</span>
+                <strong id="tempKVal" style="font-family: ui-monospace, monospace;">0 (Raw)</strong>
+              </div>
+              <input
+                id="tempKSlider"
+                type="range"
+                min="-100"
+                max="100"
+                step="1"
+                value="0"
+                style="width: 100%; height: 12px; border-radius: 999px; cursor: pointer; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #3b82f6 0%, #93c5fd 25%, #d1d5db 50%, #fdba74 75%, #f97316 100%);"
+                aria-label="Temperature white balance correction"
+              />
+            </div>
+
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
+                <span style="color: var(--muted);">Tint Correction (<span style="color:#4ade80;">&larr; Green</span> · <span style="color:#f472b6;">Magenta &rarr;</span> · cancels fluorescent / LED casts)</span>
+                <strong id="tempTintVal" style="font-family: ui-monospace, monospace;">0 (Raw)</strong>
+              </div>
+              <input
+                id="tempTintSlider"
+                type="range"
+                min="-100"
+                max="100"
+                step="1"
+                value="0"
+                style="width: 100%; height: 12px; border-radius: 999px; cursor: pointer; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #22c55e 0%, #d1d5db 50%, #ec4899 100%);"
+                aria-label="Tint white balance correction"
+              />
+            </div>
+          </div>
+
+          <!-- Demo Scene (left) + 2D Green/Magenta/Warm/Cool Cross & Gray Point (right) -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch;">
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;">
+              <canvas id="tempSceneCanvas" width="380" height="220" style="width: 100%; height: auto; display: block;"></canvas>
+              <div style="padding: 10px 12px; font-size: 12px; color: var(--muted);">
+                Notice the <strong style="color: var(--text);">50% Gray Card</strong> in the center: it shifts with the
+                light source, pulling Red, Green, and Blue along with it.
+              </div>
+            </div>
+
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <!-- 2D White Balance Cross (Warm/Cool x Green/Magenta) + Gray Swatch side by side -->
+              <div style="display: grid; grid-template-columns: 168px 1fr; gap: 12px; align-items: center;">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                  <canvas id="wbMapCanvas" width="168" height="136" style="width: 168px; height: auto; display: block; border-radius: 6px; cursor: crosshair; touch-action: none; border: 1px solid rgba(255,255,255,0.14);"></canvas>
+                  <span style="font-size: 10.5px; color: var(--muted);">Gray Card Position (Center = 50% Gray)</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px;">
+                      <strong style="color: var(--text);">50% Gray Card</strong>
+                      <span id="tempGrayHex" style="font-family: ui-monospace, monospace; color: var(--muted);">#808080</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 52px 1fr; height: 42px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16);">
+                      <div style="background: #808080; display: flex; align-items: flex-end; padding: 3px 5px;">
+                        <span style="font-size: 9.5px; background: rgba(0,0,0,0.55); color: #fff; padding: 1px 4px; border-radius: 3px;">D65</span>
+                      </div>
+                      <div id="tempGraySwatch" style="background: #808080; display: flex; align-items: flex-end; justify-content: flex-end; padding: 3px 5px;">
+                        <span id="tempGrayRgb" style="font-size: 9.5px; font-family: ui-monospace, monospace; background: rgba(0,0,0,0.55); color: #fff; padding: 1px 4px; border-radius: 3px;">128,128,128</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <div class="metric" style="grid-template-columns: 36px 1fr 42px; font-size: 11.5px;">
+                      <label style="color: #f87171;">Red</label>
+                      <div class="metric-bar"><div class="metric-bar-fill" id="tempBarR" style="background: #ef4444; width: 66%;"></div></div>
+                      <output id="tempMulR">&times;1.00</output>
+                    </div>
+                    <div class="metric" style="grid-template-columns: 36px 1fr 42px; font-size: 11.5px;">
+                      <label style="color: #4ade80;">Grn</label>
+                      <div class="metric-bar"><div class="metric-bar-fill" id="tempBarG" style="background: #22c55e; width: 66%;"></div></div>
+                      <output id="tempMulG">&times;1.00</output>
+                    </div>
+                    <div class="metric" style="grid-template-columns: 36px 1fr 42px; font-size: 11.5px;">
+                      <label style="color: #60a5fa;">Blu</label>
+                      <div class="metric-bar"><div class="metric-bar-fill" id="tempBarB" style="background: #3b82f6; width: 66%;"></div></div>
+                      <output id="tempMulB">&times;1.00</output>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="tempInsight" style="font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; line-height: 1.45;">
+                <strong>Neutral D65 (6500K):</strong> Red, Green, and Blue are balanced equally (&times;1.00), so neutral gray stays pure gray.
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Red / Green / Blue Saturation x Value Shift under Temperature & Tint -->
+          <div style="margin-top: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 12px;">
+              <strong style="color: var(--text);">How Temperature &amp; Tint Shift Red, Green &amp; Blue on the Saturation &times; Value Square</strong>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: ui-monospace, monospace; font-size: 11.5px;">
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #cbd5e1;"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2,2"/></svg>D65 Base</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #fb923c;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#fb923c" stroke-width="2.5"/></svg>Temp Path (2000K&rarr;10500K)</span>
+              </div>
+            </div>
+            <div id="tempRgbTrackers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: TONE CURVE (BLACKS -> WHITES) & RGB CURVES -->
+      <div class="card" style="margin-top: 24px;">
+        <div class="step-heading">
+          <span class="step-num">Step 6</span>
+          <h2>Tone Curve (Blacks &rarr; Whites) &amp; RGB Curves</h2>
+        </div>
+        <p style="color: var(--muted); margin-bottom: 16px;">
+          The <strong>Tone Curve</strong> is the master tool behind <em>Blacks, Shadows, Midtones, Highlights, and Whites</em>.
+          The horizontal axis is the pixel&rsquo;s <strong>Input brightness (0 &rarr; 255)</strong> and the vertical axis is its
+          <strong>Output brightness (0 &rarr; 255)</strong>. A straight 45&deg; diagonal means no change.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: #e2e8f0; display: block; margin-bottom: 4px; font-size: 13px;">5 Zones = 5 Points on the Curve</strong>
+            <span style="font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+              <strong>Blacks (0)</strong>, <strong>Shadows (64)</strong>, <strong>Midtones (128)</strong>, <strong>Highlights (192)</strong>, and <strong>Whites (255)</strong> map straight onto the 5 Histogram zones.
+            </span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: #c084fc; display: block; margin-bottom: 4px; font-size: 13px;">S-Curve, Matte &amp; Offset</strong>
+            <span style="font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+              Shadows down + Highlights up = <strong>S-Curve (Contrast)</strong>. Lifting the whole line in parallel = <strong>Offset (+x)</strong>, which turns pure black into faded gray.
+            </span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: #60a5fa; display: block; margin-bottom: 4px; font-size: 13px;">RGB Curves = Split Toning</strong>
+            <span style="font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+              Bend <strong>Red, Green, or Blue</strong> separately to color shadows and highlights differently &mdash; e.g. Blue up in Shadows + Blue down in Highlights = <em>Teal &amp; Warm</em>.
+            </span>
+          </div>
+        </div>
+
+        <div class="schema-box">
+          <div class="schema-head" style="flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+              <button type="button" class="curve-preset" data-preset="linear" style="background: var(--surface-2); color: var(--text); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Linear (Reset)</button>
+              <button type="button" class="curve-preset" data-preset="scurve" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">S-Curve (Contrast)</button>
+              <button type="button" class="curve-preset" data-preset="matte" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Faded Film (Matte)</button>
+              <button type="button" class="curve-preset" data-preset="offset" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Offset (+28)</button>
+              <button type="button" class="curve-preset" data-preset="tealwarm" style="background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Teal &amp; Warm (RGB)</button>
+            </div>
+            <div style="display: flex; gap: 4px;">
+              <button type="button" class="curve-ch-btn" data-ch="m" style="background: #ffffff; color: #0f172a; border: 1px solid #ffffff; border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Luma</button>
+              <button type="button" class="curve-ch-btn" data-ch="r" style="background: var(--surface-2); color: #f87171; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Red</button>
+              <button type="button" class="curve-ch-btn" data-ch="g" style="background: var(--surface-2); color: #4ade80; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Green</button>
+              <button type="button" class="curve-ch-btn" data-ch="b" style="background: var(--surface-2); color: #60a5fa; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Blue</button>
+            </div>
+          </div>
+
+          <!-- Curve Graph (left) + Live Graded Photo & 5-Zone Ramp (right) -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch;">
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                <strong id="curveChLabel" style="color: var(--text);">Master Luma Curve (Drag any of the 5 points)</strong>
+                <button id="curveResetCh" type="button" style="background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; font-size: 11px; cursor: pointer;">Reset Channel</button>
+              </div>
+              <canvas id="toneCurveCanvas" width="340" height="230" style="width: 100%; height: auto; display: block; border-radius: 8px; background: #0e1117; border: 1px solid rgba(255,255,255,0.12); cursor: ns-resize; touch-action: none;"></canvas>
+              <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; font-size: 11px;">
+                <div>
+                  <label style="color: var(--muted); display: block;">Blacks</label>
+                  <input id="cSl0" type="range" min="0" max="255" value="0" style="width: 100%; accent-color: #94a3b8;" />
+                  <span id="cVal0" style="font-family: ui-monospace, monospace; color: var(--text);">0</span>
+                </div>
+                <div>
+                  <label style="color: var(--muted); display: block;">Shadows</label>
+                  <input id="cSl1" type="range" min="0" max="255" value="64" style="width: 100%; accent-color: #94a3b8;" />
+                  <span id="cVal1" style="font-family: ui-monospace, monospace; color: var(--text);">64</span>
+                </div>
+                <div>
+                  <label style="color: var(--muted); display: block;">Midtones</label>
+                  <input id="cSl2" type="range" min="0" max="255" value="128" style="width: 100%; accent-color: #94a3b8;" />
+                  <span id="cVal2" style="font-family: ui-monospace, monospace; color: var(--text);">128</span>
+                </div>
+                <div>
+                  <label style="color: var(--muted); display: block;">Highlights</label>
+                  <input id="cSl3" type="range" min="0" max="255" value="192" style="width: 100%; accent-color: #94a3b8;" />
+                  <span id="cVal3" style="font-family: ui-monospace, monospace; color: var(--text);">192</span>
+                </div>
+                <div>
+                  <label style="color: var(--muted); display: block;">Whites</label>
+                  <input id="cSl4" type="range" min="0" max="255" value="255" style="width: 100%; accent-color: #94a3b8;" />
+                  <span id="cVal4" style="font-family: ui-monospace, monospace; color: var(--text);">255</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;">
+              <canvas id="curvePhotoCanvas" width="380" height="240" style="width: 100%; height: auto; display: block;"></canvas>
+              <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between;">
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; font-size: 10px; font-family: ui-monospace, monospace;">
+                  <div id="ramp0" style="padding: 5px 2px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.16); color: #fff;">BLK</div>
+                  <div id="ramp1" style="padding: 5px 2px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.16); color: #fff;">SHD</div>
+                  <div id="ramp2" style="padding: 5px 2px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.16); color: #fff;">MID</div>
+                  <div id="ramp3" style="padding: 5px 2px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.16); color: #111;">HIL</div>
+                  <div id="ramp4" style="padding: 5px 2px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.16); color: #111;">WHT</div>
+                </div>
+                <div id="curveInsight" style="font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; line-height: 1.45;">
+                  <strong>Linear (No Change):</strong> Every input value maps 1:1 to the same output value.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Red / Green / Blue Saturation x Value Shift under Tone & RGB Curves -->
+          <div style="margin-top: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 12px;">
+              <strong style="color: var(--text);">How the Tone &amp; RGB Curves Move Red, Green &amp; Blue on the Saturation &times; Value Square</strong>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: ui-monospace, monospace; font-size: 11.5px;">
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #cbd5e1;"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2,2"/></svg>Linear Base</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #c084fc;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#c084fc" stroke-width="2.5"/></svg>Curve Shift</span>
+              </div>
+            </div>
+            <div id="curveRgbTrackers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const PW = 380, PH = 240;
+      const XS = [0, 64, 128, 192, 255];
+      const ZONES = ["BLK", "SHD", "MID", "HIL", "WHT"];
+      const CH_META = {
+        m: { label: "Master Luma Curve (Drag any of the 5 points)", color: "#ffffff" },
+        r: { label: "Red Curve (Up = +Red · Down = +Cyan)", color: "#ef4444" },
+        g: { label: "Green Curve (Up = +Green · Down = +Magenta)", color: "#22c55e" },
+        b: { label: "Blue Curve (Up = +Blue · Down = +Yellow)", color: "#3b82f6" },
+      };
+
+      const curves = {
+        m: [0, 64, 128, 192, 255],
+        r: [0, 64, 128, 192, 255],
+        g: [0, 64, 128, 192, 255],
+        b: [0, 64, 128, 192, 255],
+      };
+      let activeCh = "m";
+
+      const curveCanvas = document.getElementById("toneCurveCanvas");
+      const photoCanvas = document.getElementById("curvePhotoCanvas");
+      const chLabel = document.getElementById("curveChLabel");
+      const insight = document.getElementById("curveInsight");
+      const resetChBtn = document.getElementById("curveResetCh");
+      const sliders = [0, 1, 2, 3, 4].map((i) => document.getElementById("cSl" + i));
+      const vals = [0, 1, 2, 3, 4].map((i) => document.getElementById("cVal" + i));
+      const ramps = [0, 1, 2, 3, 4].map((i) => document.getElementById("ramp" + i));
+
+      // Build rich landscape test photo with full Blacks -> Whites dynamic range
+      const base = document.createElement("canvas");
+      base.width = PW; base.height = PH;
+      const bctx = base.getContext("2d");
+
+      const sky = bctx.createLinearGradient(0, 0, 0, PH * 0.62);
+      sky.addColorStop(0, "#1c3f8a");
+      sky.addColorStop(0.55, "#608bc4");
+      sky.addColorStop(1, "#f4c98e");
+      bctx.fillStyle = sky; bctx.fillRect(0, 0, PW, PH * 0.62);
+
+      const sun = bctx.createRadialGradient(280, PH * 0.44, 6, 280, PH * 0.44, 72);
+      sun.addColorStop(0, "#ffffff");
+      sun.addColorStop(0.35, "rgba(255, 232, 165, 0.85)");
+      sun.addColorStop(1, "rgba(255, 195, 110, 0)");
+      bctx.fillStyle = sun; bctx.fillRect(190, 10, 185, 145);
+
+      // Mid-dark mountain range
+      bctx.fillStyle = "#36455c";
+      bctx.beginPath();
+      bctx.moveTo(0, PH * 0.62); bctx.lineTo(74, PH * 0.36); bctx.lineTo(155, PH * 0.50);
+      bctx.lineTo(230, PH * 0.40); bctx.lineTo(315, PH * 0.53); bctx.lineTo(PW, PH * 0.45);
+      bctx.lineTo(PW, PH * 0.62); bctx.closePath(); bctx.fill();
+
+      // Deep shadow trees & foreground rock
+      bctx.fillStyle = "#16211c";
+      bctx.beginPath();
+      bctx.moveTo(0, PH * 0.62); bctx.lineTo(95, PH * 0.52); bctx.lineTo(190, PH * 0.60);
+      bctx.lineTo(295, PH * 0.54); bctx.lineTo(PW, PH * 0.60); bctx.lineTo(PW, PH);
+      bctx.lineTo(0, PH); bctx.closePath(); bctx.fill();
+
+      // Reflective lake
+      const lake = bctx.createLinearGradient(0, PH * 0.64, 0, PH);
+      lake.addColorStop(0, "#6c89b0");
+      lake.addColorStop(0.45, "#2d4363");
+      lake.addColorStop(1, "#0b111c");
+      bctx.fillStyle = lake; bctx.fillRect(0, PH * 0.64, PW, PH * 0.36);
+
+      // Sun shimmer on water
+      const shim = bctx.createLinearGradient(240, PH * 0.64, 320, PH);
+      shim.addColorStop(0, "rgba(255, 228, 155, 0.72)");
+      shim.addColorStop(1, "rgba(240, 175, 90, 0.08)");
+      bctx.fillStyle = shim; bctx.fillRect(256, PH * 0.64, 48, PH * 0.36);
+
+      // Pure black silhouette & warm cabin midtone
+      bctx.fillStyle = "#08090c"; bctx.fillRect(0, PH * 0.82, 130, PH * 0.18);
+      bctx.fillStyle = "#b84732"; bctx.fillRect(42, PH * 0.72, 54, 24);
+      bctx.fillStyle = "#f2c166"; bctx.fillRect(62, PH * 0.76, 14, 10);
+
+      const baseData = bctx.getImageData(0, 0, PW, PH).data;
+      const baseHist = new Uint32Array(256);
+      for (let i = 0; i < baseData.length; i += 4) {
+        const l = Math.round(0.2126 * baseData[i] + 0.7152 * baseData[i + 1] + 0.0722 * baseData[i + 2]);
+        baseHist[l]++;
+      }
+      let maxH = 1;
+      for (let k = 4; k < 252; k++) if (baseHist[k] > maxH) maxH = baseHist[k];
+
+      // Monotone cubic Hermite (Fritsch-Carlson) LUT generator
+      function buildLut(pts) {
+        const n = 5;
+        const ds = [], ms = new Array(n).fill(0);
+        for (let i = 0; i < n - 1; i++) ds.push((pts[i + 1] - pts[i]) / (XS[i + 1] - XS[i]));
+        ms[0] = ds[0]; ms[n - 1] = ds[n - 2];
+        for (let i = 1; i < n - 1; i++) ms[i] = ds[i - 1] * ds[i] <= 0 ? 0 : (ds[i - 1] + ds[i]) * 0.5;
+        for (let i = 0; i < n - 1; i++) {
+          if (Math.abs(ds[i]) < 1e-6) { ms[i] = 0; ms[i + 1] = 0; }
+          else {
+            const a = ms[i] / ds[i], b = ms[i + 1] / ds[i], h = Math.hypot(a, b);
+            if (h > 3) { const t = 3 / h; ms[i] = t * a * ds[i]; ms[i + 1] = t * b * ds[i]; }
+          }
+        }
+        const lut = new Uint8Array(256);
+        for (let x = 0; x < 256; x++) {
+          let i = 0; while (i < n - 2 && x > XS[i + 1]) i++;
+          const h = XS[i + 1] - XS[i], t = (x - XS[i]) / h, t2 = t * t, t3 = t2 * t;
+          const y = (2 * t3 - 3 * t2 + 1) * pts[i] + (t3 - 2 * t2 + t) * h * ms[i] + (-2 * t3 + 3 * t2) * pts[i + 1] + (t3 - t2) * h * ms[i + 1];
+          lut[x] = Math.max(0, Math.min(255, Math.round(y)));
+        }
+        return lut;
+      }
+
+      function syncSliders() {
+        const pts = curves[activeCh];
+        for (let i = 0; i < 5; i++) {
+          sliders[i].value = pts[i];
+          vals[i].textContent = pts[i];
+        }
+        chLabel.textContent = CH_META[activeCh].label;
+      }
+
+      function renderAll() {
+        const lutM = buildLut(curves.m);
+        const lutR = buildLut(curves.r);
+        const lutG = buildLut(curves.g);
+        const lutB = buildLut(curves.b);
+
+        // 1. Render graded photo
+        const pctx = photoCanvas.getContext("2d");
+        const img = pctx.createImageData(PW, PH), dst = img.data;
+        for (let i = 0; i < baseData.length; i += 4) {
+          dst[i]     = lutR[lutM[baseData[i]]];
+          dst[i + 1] = lutG[lutM[baseData[i + 1]]];
+          dst[i + 2] = lutB[lutM[baseData[i + 2]]];
+          dst[i + 3] = 255;
+        }
+        pctx.putImageData(img, 0, 0);
+
+        // 2. Update 5-step grayscale ramp (shows exact Blacks->Whites output & RGB tint!)
+        XS.forEach((v, idx) => {
+          const rr = lutR[lutM[v]], gg = lutG[lutM[v]], bb = lutB[lutM[v]];
+          const el = ramps[idx];
+          el.style.backgroundColor = `rgb(${rr},${gg},${bb})`;
+          const luma = 0.2126 * rr + 0.7152 * gg + 0.0722 * bb;
+          el.style.color = luma > 135 ? "#0f172a" : "#ffffff";
+          el.textContent = `${ZONES[idx]} ${Math.round(luma)}`;
+        });
+
+        // 3. Draw Tone Curve Graph with background histogram + 5 zones
+        const ctx = curveCanvas.getContext("2d");
+        const w = curveCanvas.width, h = curveCanvas.height;
+        const padL = 14, padR = 14, padT = 12, padB = 22;
+        const gw = w - padL - padR, gh = h - padT - padB;
+        ctx.clearRect(0, 0, w, h);
+
+        // 5 vertical zone bands
+        for (let z = 0; z < 5; z++) {
+          const zx = padL + (z / 5) * gw;
+          ctx.fillStyle = z % 2 === 0 ? "rgba(255,255,255,0.025)" : "rgba(255,255,255,0.0)";
+          ctx.fillRect(zx, padT, gw / 5, gh);
+          if (z > 0) {
+            ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(zx, padT); ctx.lineTo(zx, padT + gh); ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.font = "600 9.5px ui-monospace, monospace";
+          ctx.textAlign = "center"; ctx.fillText(ZONES[z], zx + gw / 10, h - 6);
+        }
+
+        // Subtle background histogram
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + gh);
+        for (let k = 0; k < 256; k++) {
+          const hx = padL + (k / 255) * gw;
+          const hy = padT + gh - Math.min(1, baseHist[k] / (maxH * 1.1)) * (gh * 0.72);
+          ctx.lineTo(hx, hy);
+        }
+        ctx.lineTo(padL + gw, padT + gh); ctx.closePath();
+        ctx.fillStyle = "rgba(148, 163, 184, 0.16)"; ctx.fill();
+
+        // Linear 45° reference diagonal
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, padT + gh); ctx.lineTo(padL + gw, padT); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Draw inactive curves faintly first, then active curve bold
+        const luts = { m: lutM, r: lutR, g: lutG, b: lutB };
+        ["r", "g", "b", "m"].filter((c) => c !== activeCh).concat([activeCh]).forEach((ch) => {
+          const isAct = ch === activeCh;
+          const lut = luts[ch];
+          ctx.beginPath();
+          for (let k = 0; k < 256; k++) {
+            const cx = padL + (k / 255) * gw;
+            const cy = padT + gh - (lut[k] / 255) * gh;
+            if (k === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+          }
+          ctx.strokeStyle = CH_META[ch].color;
+          ctx.globalAlpha = isAct ? 1 : 0.35;
+          ctx.lineWidth = isAct ? 2.6 : 1.5;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        });
+
+        // Draw 5 draggable control points for active channel
+        const pts = curves[activeCh];
+        for (let i = 0; i < 5; i++) {
+          const px = padL + (XS[i] / 255) * gw;
+          const py = padT + gh - (pts[i] / 255) * gh;
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = CH_META[activeCh].color; ctx.fill();
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
+        }
+
+        // 4. Contextual insight
+        const isRgbSplit = ["r", "g", "b"].some((c) => curves[c].some((v, i) => Math.abs(v - XS[i]) > 3));
+        const m = curves.m;
+        const isLinearM = m.every((v, i) => Math.abs(v - XS[i]) <= 3);
+        if (isRgbSplit) {
+          insight.innerHTML = "<strong>RGB Split Toning Active:</strong> Separate R/G/B curves tint Shadows and Highlights independently &mdash; check the 5-zone ramp above!";
+        } else if (isLinearM) {
+          insight.innerHTML = "<strong>Linear (No Change):</strong> Every input value maps 1:1 to the same output value. Drag the 5 points or try a preset.";
+        } else if (m[0] >= 18 && m[1] > 74 && m[2] > 140) {
+          insight.innerHTML = "<strong>Offset / Lifted Line:</strong> Shifting the whole diagonal upward adds brightness everywhere &mdash; notice how pure Blacks turn gray.";
+        } else if (m[0] >= 18) {
+          insight.innerHTML = "<strong>Faded Film (Matte Blacks):</strong> Lifting the Blacks point (leftmost dot) raises pure 0 blacks into soft dark gray.";
+        } else if (m[1] < 54 && m[3] > 202) {
+          insight.innerHTML = "<strong>S-Curve (Contrast):</strong> Shadows pushed darker + Highlights lifted brighter = steeper midtone slope and punchier contrast.";
+        } else {
+          insight.innerHTML = `<strong>Custom Tone Curve:</strong> Blacks ${m[0]} &middot; Shadows ${m[1]} &middot; Midtones ${m[2]} &middot; Highlights ${m[3]} &middot; Whites ${m[4]}.`;
+        }
+
+        // 5. Render 3 Live Red, Green, Blue Saturation x Value shift squares
+        const trackersEl = document.getElementById("curveRgbTrackers");
+        if (trackersEl) {
+          const SAMPLES = [
+            { name: "Red",   rgb: [184, 71, 50],  dot: "#ef4444" },
+            { name: "Green", rgb: [38, 128, 72],  dot: "#22c55e" },
+            { name: "Blue",  rgb: [42, 98, 186],  dot: "#3b82f6" },
+          ];
+          const toHsv = (r8, g8, b8) => {
+            const rn = r8 / 255, gn = g8 / 255, bn = b8 / 255;
+            const mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+            let h = 0;
+            if (d > 1e-4) {
+              h = mx === rn ? ((gn - bn) / d) % 6 : mx === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+              h *= 60; if (h < 0) h += 360;
+            }
+            return [h, mx > 1e-4 ? (d / mx) * 100 : 0, mx * 100];
+          };
+          trackersEl.innerHTML = SAMPLES.map((s) => {
+            const [, baseS, baseV] = toHsv(s.rgb[0], s.rgb[1], s.rgb[2]);
+            const sr8 = lutR[lutM[s.rgb[0]]];
+            const sg8 = lutG[lutM[s.rgb[1]]];
+            const sb8 = lutB[lutM[s.rgb[2]]];
+            const [curH, curS, curV] = toHsv(sr8, sg8, sb8);
+            const dS = Math.round(curS - baseS), dV = Math.round(curV - baseV);
+            const clipped = (sr8 >= 255 || sg8 >= 255 || sb8 >= 255);
+            const isBase = dS === 0 && dV === 0;
+            return `
+              <div style="background: #12151d; border: 1px solid ${clipped ? "rgba(248, 113, 113, 0.7)" : "var(--border)"}; border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px;">
+                <div style="position: relative; width: 64px; height: 64px; border-radius: 6px; flex-shrink: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); background-color: hsl(${Math.round(curH)}, 100%, 50%); background-image: linear-gradient(to bottom, rgba(0,0,0,0), #000), linear-gradient(to right, #fff, rgba(255,255,255,0));">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <line x1="0" y1="50" x2="100" y2="50" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4,3" stroke-opacity="0.55" />
+                    <line x1="${baseS.toFixed(1)}" y1="${(100 - baseV).toFixed(1)}" x2="${curS.toFixed(1)}" y2="${(100 - curV).toFixed(1)}" stroke="#c084fc" stroke-width="3" />
+                    <circle cx="${baseS.toFixed(1)}" cy="${(100 - baseV).toFixed(1)}" r="6" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,2" />
+                  </svg>
+                  <div style="position: absolute; left: ${curS.toFixed(1)}%; top: ${(100 - curV).toFixed(1)}%; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: rgb(${sr8},${sg8},${sb8}); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.85);"></div>
+                </div>
+                <div style="font-size: 11.5px; font-family: ui-monospace, monospace; line-height: 1.45; min-width: 0; flex: 1;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                    <strong style="font-family: sans-serif; font-size: 12.5px; color: ${s.dot};">${s.name}</strong>
+                    <span style="color: ${clipped ? "#f87171" : isBase ? "#34d399" : "var(--muted)"};">${clipped ? "CLIP 255" : isBase ? "BASE" : `V ${Math.round(curV)}%`}</span>
+                  </div>
+                  <div style="color: var(--text);">&Delta;V: ${dV >= 0 ? "+" : ""}${dV}% &middot; &Delta;S: ${dS >= 0 ? "+" : ""}${dS}%</div>
+                  <div style="color: var(--muted);">R:${sr8} G:${sg8} B:${sb8}</div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // Pointer drag on the 5 points of the Tone Curve canvas
+      let dragIdx = -1;
+      function pointerToCoord(e) {
+        const rect = curveCanvas.getBoundingClientRect();
+        const padL = 14, padR = 14, padT = 12, padB = 22;
+        const gw = curveCanvas.width - padL - padR, gh = curveCanvas.height - padT - padB;
+        const x = ((e.clientX - rect.left) / rect.width) * curveCanvas.width;
+        const y = ((e.clientY - rect.top) / rect.height) * curveCanvas.height;
+        const valY = Math.max(0, Math.min(255, Math.round(((padT + gh - y) / gh) * 255)));
+        return { x, valY, padL, gw };
+      }
+      curveCanvas.addEventListener("pointerdown", (e) => {
+        const { x, valY, padL, gw } = pointerToCoord(e);
+        let best = 0, bestD = 1e9;
+        for (let i = 0; i < 5; i++) {
+          const px = padL + (XS[i] / 255) * gw;
+          const d = Math.abs(x - px);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        dragIdx = best;
+        curveCanvas.setPointerCapture(e.pointerId);
+        curves[activeCh][dragIdx] = valY;
+        syncSliders(); renderAll();
+      });
+      curveCanvas.addEventListener("pointermove", (e) => {
+        if (dragIdx < 0) return;
+        const { valY } = pointerToCoord(e);
+        curves[activeCh][dragIdx] = valY;
+        syncSliders(); renderAll();
+      });
+      curveCanvas.addEventListener("pointerup", () => { dragIdx = -1; });
+
+      sliders.forEach((sl, idx) => {
+        sl.addEventListener("input", () => {
+          curves[activeCh][idx] = Number(sl.value);
+          vals[idx].textContent = sl.value;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".curve-ch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCh = btn.dataset.ch;
+          document.querySelectorAll(".curve-ch-btn").forEach((b) => {
+            const act = b.dataset.ch === activeCh;
+            const col = CH_META[b.dataset.ch].color;
+            b.style.background = act ? col : "var(--surface-2)";
+            b.style.color = act ? "#0f172a" : col;
+            b.style.borderColor = act ? col : "var(--border)";
+          });
+          syncSliders(); renderAll();
+        });
+      });
+
+      resetChBtn.addEventListener("click", () => {
+        curves[activeCh] = [0, 64, 128, 192, 255];
+        syncSliders(); renderAll();
+      });
+
+      const PRESETS = {
+        linear:   { m: [0, 64, 128, 192, 255], r: [0, 64, 128, 192, 255], g: [0, 64, 128, 192, 255], b: [0, 64, 128, 192, 255], ch: "m" },
+        scurve:   { m: [0, 42, 128, 214, 255], r: [0, 64, 128, 192, 255], g: [0, 64, 128, 192, 255], b: [0, 64, 128, 192, 255], ch: "m" },
+        matte:    { m: [30, 56, 128, 206, 248], r: [0, 64, 128, 192, 255], g: [0, 64, 128, 192, 255], b: [0, 64, 128, 192, 255], ch: "m" },
+        offset:   { m: [28, 92, 156, 220, 255], r: [0, 64, 128, 192, 255], g: [0, 64, 128, 192, 255], b: [0, 64, 128, 192, 255], ch: "m" },
+        tealwarm: { m: [0, 48, 128, 208, 255], r: [0, 56, 130, 204, 255], g: [0, 66, 128, 190, 255], b: [14, 86, 126, 174, 240], ch: "b" },
+      };
+
+      document.querySelectorAll(".curve-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          curves.m = p.m.slice(); curves.r = p.r.slice(); curves.g = p.g.slice(); curves.b = p.b.slice();
+          document.querySelectorAll(".curve-preset").forEach((b) => {
+            b.style.borderColor = b === btn ? "var(--accent)" : "var(--border)";
+            b.style.color = b === btn ? "var(--text)" : "var(--muted)";
+          });
+          const chBtn = document.querySelector(`.curve-ch-btn[data-ch="${p.ch}"]`);
+          if (chBtn) chBtn.click();
+          else { syncSliders(); renderAll(); }
+        });
+      });
+
+      syncSliders();
+      renderAll();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const W = 380, H = 220;
+      const canvas = document.getElementById("tempSceneCanvas");
+      const kSlider = document.getElementById("tempKSlider");
+      const tSlider = document.getElementById("tempTintSlider");
+      const kVal = document.getElementById("tempKVal");
+      const tVal = document.getElementById("tempTintVal");
+      const tempLabel = document.getElementById("tempLabel");
+      const graySwatch = document.getElementById("tempGraySwatch");
+      const grayRgb = document.getElementById("tempGrayRgb");
+      const grayHex = document.getElementById("tempGrayHex");
+      const barR = document.getElementById("tempBarR");
+      const barG = document.getElementById("tempBarG");
+      const barB = document.getElementById("tempBarB");
+      const mulR = document.getElementById("tempMulR");
+      const mulG = document.getElementById("tempMulG");
+      const mulB = document.getElementById("tempMulB");
+      const insight = document.getElementById("tempInsight");
+      const neutralizeBtn = document.getElementById("neutralizeBtn");
+      const wbBanner = document.getElementById("wbCorrectionBanner");
+
+      let sceneName = "Candle (2200K)";
+      let castT = 78; // Raw warm cast of Candle
+      let castI = 0;  // Raw tint cast
+
+      const base = document.createElement("canvas");
+      base.width = W; base.height = H;
+      const bctx = base.getContext("2d");
+
+      const bg = bctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#6e7178"); bg.addColorStop(0.68, "#8c9099");
+      bg.addColorStop(0.68, "#4b4e54"); bg.addColorStop(1, "#33363b");
+      bctx.fillStyle = bg; bctx.fillRect(0, 0, W, H);
+
+      bctx.fillStyle = "#c83228"; bctx.fillRect(36, 98, 56, 74);
+      bctx.fillStyle = "#e04f43"; bctx.fillRect(42, 104, 16, 62);
+
+      bctx.fillStyle = "#202226"; bctx.fillRect(130, 44, 120, 128);
+      bctx.fillStyle = "#808080"; bctx.fillRect(138, 52, 104, 76);
+      bctx.fillStyle = "#e8e8e8"; bctx.fillRect(138, 134, 50, 30);
+      bctx.fillStyle = "#2e2e2e"; bctx.fillRect(192, 134, 50, 30);
+
+      bctx.fillStyle = "#268046"; bctx.beginPath(); bctx.arc(312, 92, 28, 0, Math.PI * 2); bctx.fill();
+      bctx.fillStyle = "#1d57c9"; bctx.fillRect(284, 118, 58, 54);
+      bctx.fillStyle = "#3b78f2"; bctx.fillRect(290, 124, 16, 42);
+
+      const baseData = bctx.getImageData(0, 0, W, H).data;
+
+      // Exact symmetric log-space gains so (cast + correction = 0) yields exact (1, 1, 1)
+      function netGains(netT, netI) {
+        const r = Math.pow(2, (netT * 0.55 + netI * 0.22) / 100);
+        const g = Math.pow(2, (-netI * 0.48) / 100);
+        const b = Math.pow(2, (-netT * 0.72 + netI * 0.22) / 100);
+        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return [r / luma, g / luma, b / luma];
+      }
+
+      function renderTemp() {
+        const corrT = Number(kSlider.value);
+        const corrI = Number(tSlider.value);
+        const netT = castT + corrT;
+        const netI = castI + corrI;
+        const [gr, gg, gb] = netGains(netT, netI);
+
+        const isNeutral = Math.abs(netT) <= 2 && Math.abs(netI) <= 2;
+
+        kVal.textContent = corrT === 0 ? "0 (Raw)" : `${corrT > 0 ? "+" : ""}${corrT} (${corrT < 0 ? "Cool" : "Warm"})`;
+        tVal.textContent = corrI === 0 ? "0 (Raw)" : `${corrI > 0 ? "+" : ""}${corrI} (${corrI < 0 ? "Green" : "Magenta"})`;
+        tempLabel.textContent = isNeutral ? `${sceneName} · Neutralized (Perfect Gray)` : `${sceneName} · Raw Light Cast`;
+
+        if (neutralizeBtn && wbBanner) {
+          if (isNeutral && (castT !== 0 || castI !== 0)) {
+            neutralizeBtn.textContent = "↩ Reset to Raw (0, 0)";
+            neutralizeBtn.style.background = "#10b981";
+            wbBanner.style.display = "block";
+            wbBanner.innerHTML =
+              `<strong>Perfect 50% Gray Restored (${sceneName}):</strong> Moved sliders to the opposite correction ` +
+              `(<code>Temp ${corrT > 0 ? "+" : ""}${corrT}</code>, <code>Tint ${corrI > 0 ? "+" : ""}${corrI}</code>) ` +
+              `to cancel the light source and bring the Gray Card back to <strong>128, 128, 128 (#808080)</strong>.`;
+          } else {
+            neutralizeBtn.textContent = "✨ Neutralize to Perfect Gray";
+            neutralizeBtn.style.background = "var(--accent)";
+            wbBanner.style.display = "none";
+          }
+        }
+
+        const ctx = canvas.getContext("2d");
+        const img = ctx.createImageData(W, H);
+        const dst = img.data;
+        for (let i = 0; i < baseData.length; i += 4) {
+          dst[i]     = Math.max(0, Math.min(255, Math.round(baseData[i] * gr)));
+          dst[i + 1] = Math.max(0, Math.min(255, Math.round(baseData[i + 1] * gg)));
+          dst[i + 2] = Math.max(0, Math.min(255, Math.round(baseData[i + 2] * gb)));
+          dst[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+
+        ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(145, 58, 90, 16);
+        ctx.fillStyle = "#ffffff"; ctx.font = "600 10px ui-monospace, monospace"; ctx.textAlign = "center";
+        ctx.fillText("50% GRAY CARD", 190, 69);
+
+        const r8 = Math.max(0, Math.min(255, Math.round(128 * gr)));
+        const g8 = Math.max(0, Math.min(255, Math.round(128 * gg)));
+        const b8 = Math.max(0, Math.min(255, Math.round(128 * gb)));
+        const hex = "#" + [r8, g8, b8].map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+        graySwatch.style.backgroundColor = hex;
+        grayRgb.textContent = `${r8},${g8},${b8}`;
+        grayHex.textContent = hex;
+
+        const barW = (m) => Math.max(8, Math.min(100, Math.round((m / 1.55) * 100))) + "%";
+        barR.style.width = barW(gr); mulR.textContent = "×" + gr.toFixed(2);
+        barG.style.width = barW(gg); mulG.textContent = "×" + gg.toFixed(2);
+        barB.style.width = barW(gb); mulB.textContent = "×" + gb.toFixed(2);
+
+        if (isNeutral) {
+          insight.innerHTML = "<strong>Balanced (Perfect Gray):</strong> Red, Green, and Blue are equal (&times;1.00) on the 50% Gray Card, so every color returns to its true D65 position.";
+        } else {
+          const needT = netT > 5 ? "<strong>Cool (Blue)</strong>" : netT < -5 ? "<strong>Warm (Amber)</strong>" : "";
+          const needI = netI < -5 ? "<strong>Magenta</strong>" : netI > 5 ? "<strong>Green</strong>" : "";
+          const sep = needT && needI ? " + " : "";
+          insight.innerHTML = `<strong>${sceneName} cast active:</strong> Push correction toward ${needT}${sep}${needI} (or click <em>Neutralize</em>) until the Gray Card hits <code>128,128,128</code>.`;
+        }
+
+        // Draw 2D Gray Card Position Cross (Center 0,0 = 50% Neutral Gray; Dot = current Gray Card color cast)
+        const mapEl = document.getElementById("wbMapCanvas");
+        if (mapEl) {
+          const mctx = mapEl.getContext("2d");
+          const mw = mapEl.width, mh = mapEl.height;
+          mctx.clearRect(0, 0, mw, mh);
+
+          const gx = mctx.createLinearGradient(0, 0, mw, 0);
+          gx.addColorStop(0, "rgba(59, 130, 246, 0.55)");
+          gx.addColorStop(0.5, "rgba(128, 128, 128, 0.18)");
+          gx.addColorStop(1, "rgba(249, 115, 22, 0.55)");
+          mctx.fillStyle = gx; mctx.fillRect(0, 0, mw, mh);
+
+          const gy = mctx.createLinearGradient(0, 0, 0, mh);
+          gy.addColorStop(0, "rgba(34, 197, 94, 0.52)");
+          gy.addColorStop(0.5, "rgba(128, 128, 128, 0.0)");
+          gy.addColorStop(1, "rgba(236, 72, 153, 0.52)");
+          mctx.fillStyle = gy; mctx.fillRect(0, 0, mw, mh);
+
+          // Center axes (0, 0 = 50% Neutral Gray)
+          mctx.strokeStyle = "rgba(255,255,255,0.45)";
+          mctx.setLineDash([3, 3]); mctx.lineWidth = 1.2;
+          mctx.beginPath(); mctx.moveTo(mw / 2, 0); mctx.lineTo(mw / 2, mh); mctx.moveTo(0, mh / 2); mctx.lineTo(mw, mh / 2); mctx.stroke();
+          mctx.setLineDash([]);
+
+          // Center 50% Gray target bullseye
+          mctx.beginPath(); mctx.arc(mw / 2, mh / 2, 8.5, 0, Math.PI * 2);
+          mctx.strokeStyle = "#34d399"; mctx.lineWidth = 1.8; mctx.setLineDash([2.5, 2]); mctx.stroke();
+          mctx.setLineDash([]);
+
+          mctx.fillStyle = "rgba(255,255,255,0.9)"; mctx.font = "600 9.5px ui-monospace, monospace";
+          mctx.textAlign = "center"; mctx.fillText("GREEN", mw / 2, 11); mctx.fillText("MAGENTA", mw / 2, mh - 4);
+          mctx.textAlign = "left"; mctx.fillText("COOL", 4, mh / 2 - 4);
+          mctx.textAlign = "right"; mctx.fillText("WARM", mw - 4, mh / 2 - 4);
+
+          const clampN = (v) => Math.max(-94, Math.min(94, v));
+          const rx = ((clampN(castT) + 100) / 200) * mw;
+          const ry = ((clampN(castI) + 100) / 200) * mh;
+          const px = ((clampN(netT) + 100) / 200) * mw;
+          const py = ((clampN(netI) + 100) / 200) * mh;
+
+          // Raw cast origin ghost + motion line when correction is applied
+          if (corrT !== 0 || corrI !== 0) {
+            mctx.beginPath(); mctx.moveTo(rx, ry); mctx.lineTo(px, py);
+            mctx.strokeStyle = "rgba(255,255,255,0.75)"; mctx.lineWidth = 1.6; mctx.setLineDash([3, 2]); mctx.stroke();
+            mctx.setLineDash([]);
+            mctx.beginPath(); mctx.arc(rx, ry, 4, 0, Math.PI * 2);
+            mctx.strokeStyle = "rgba(255,255,255,0.75)"; mctx.lineWidth = 1.4; mctx.stroke();
+          }
+
+          // Live Gray Card dot (starts in the cast zone, moves to center 50% Gray!)
+          mctx.beginPath(); mctx.arc(px, py, 6.5, 0, Math.PI * 2);
+          mctx.fillStyle = `rgb(${r8},${g8},${b8})`; mctx.fill();
+          mctx.strokeStyle = isNeutral ? "#34d399" : "#ffffff"; mctx.lineWidth = 2.2; mctx.stroke();
+        }
+
+        // Render 3 Live Red, Green, Blue Saturation x Value shift squares
+        const trackersEl = document.getElementById("tempRgbTrackers");
+        if (trackersEl) {
+          const SAMPLES = [
+            { name: "Red",   rgb: [200, 50, 40],  dot: "#ef4444" },
+            { name: "Green", rgb: [38, 128, 70],  dot: "#22c55e" },
+            { name: "Blue",  rgb: [29, 87, 201],  dot: "#3b82f6" },
+          ];
+          const applyG = (rgb, rG, gG, bG) => [
+            Math.max(0, Math.min(255, Math.round(rgb[0] * rG))),
+            Math.max(0, Math.min(255, Math.round(rgb[1] * gG))),
+            Math.max(0, Math.min(255, Math.round(rgb[2] * bG))),
+          ];
+          const toHsv = (r8, g8, b8) => {
+            const rn = r8 / 255, gn = g8 / 255, bn = b8 / 255;
+            const mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+            let h = 0;
+            if (d > 1e-4) {
+              h = mx === rn ? ((gn - bn) / d) % 6 : mx === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+              h *= 60; if (h < 0) h += 360;
+            }
+            return [h, mx > 1e-4 ? (d / mx) * 100 : 0, mx * 100];
+          };
+          trackersEl.innerHTML = SAMPLES.map((s) => {
+            const [, baseS, baseV] = toHsv(s.rgb[0], s.rgb[1], s.rgb[2]);
+            const [sr8, sg8, sb8] = applyG(s.rgb, gr, gg, gb);
+            const [curH, curS, curV] = toHsv(sr8, sg8, sb8);
+            const dS = Math.round(curS - baseS), dV = Math.round(curV - baseV);
+            const clipped = (sr8 >= 255 || sg8 >= 255 || sb8 >= 255);
+            return `
+              <div style="background: #12151d; border: 1px solid ${isNeutral ? "rgba(52, 211, 153, 0.45)" : clipped ? "rgba(248, 113, 113, 0.7)" : "var(--border)"}; border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px;">
+                <div style="position: relative; width: 64px; height: 64px; border-radius: 6px; flex-shrink: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); background-color: hsl(${Math.round(curH)}, 100%, 50%); background-image: linear-gradient(to bottom, rgba(0,0,0,0), #000), linear-gradient(to right, #fff, rgba(255,255,255,0));">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <line x1="${baseS.toFixed(1)}" y1="${(100 - baseV).toFixed(1)}" x2="${curS.toFixed(1)}" y2="${(100 - curV).toFixed(1)}" stroke="#fb923c" stroke-width="3" />
+                    <circle cx="${baseS.toFixed(1)}" cy="${(100 - baseV).toFixed(1)}" r="6" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,2" />
+                  </svg>
+                  <div style="position: absolute; left: ${curS.toFixed(1)}%; top: ${(100 - curV).toFixed(1)}%; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: rgb(${sr8},${sg8},${sb8}); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.85);"></div>
+                </div>
+                <div style="font-size: 11.5px; font-family: ui-monospace, monospace; line-height: 1.45; min-width: 0; flex: 1;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                    <strong style="font-family: sans-serif; font-size: 12.5px; color: ${s.dot};">${s.name}</strong>
+                    <span style="color: ${isNeutral ? "#34d399" : clipped ? "#f87171" : "var(--muted)"};">${isNeutral ? "D65 OK" : clipped ? "CLIP 255" : `V ${Math.round(curV)}%`}</span>
+                  </div>
+                  <div style="color: var(--text);">&Delta;V: ${dV >= 0 ? "+" : ""}${dV}% · &Delta;S: ${dS >= 0 ? "+" : ""}${dS}%</div>
+                  <div style="color: var(--muted);">R:${sr8} G:${sg8} B:${sb8}</div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      const wbMapEl = document.getElementById("wbMapCanvas");
+      if (wbMapEl) {
+        let mapDrag = false;
+        const updateMap = (e) => {
+          const rect = wbMapEl.getBoundingClientRect();
+          const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          const targetNetT = -100 + nx * 200;
+          const targetNetI = -100 + ny * 200;
+          kSlider.value = Math.max(-100, Math.min(100, Math.round(targetNetT - castT)));
+          tSlider.value = Math.max(-100, Math.min(100, Math.round(targetNetI - castI)));
+          renderTemp();
+        };
+        wbMapEl.addEventListener("pointerdown", (e) => { mapDrag = true; wbMapEl.setPointerCapture(e.pointerId); updateMap(e); });
+        wbMapEl.addEventListener("pointermove", (e) => { if (mapDrag) updateMap(e); });
+        wbMapEl.addEventListener("pointerup", () => { mapDrag = false; });
+      }
+
+      if (neutralizeBtn) {
+        neutralizeBtn.addEventListener("click", () => {
+          const isNeutral = Math.abs(castT + Number(kSlider.value)) <= 2 && Math.abs(castI + Number(tSlider.value)) <= 2;
+          if (!isNeutral) {
+            kSlider.value = -castT;
+            tSlider.value = -castI;
+          } else {
+            kSlider.value = 0;
+            tSlider.value = 0;
+          }
+          renderTemp();
+        });
+      }
+
+      kSlider.addEventListener("input", renderTemp);
+      tSlider.addEventListener("input", renderTemp);
+      document.querySelectorAll(".temp-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sceneName = btn.dataset.name || btn.textContent.trim();
+          castT = Number(btn.dataset.ct);
+          castI = Number(btn.dataset.ci);
+          // Load raw tinted photo with correction sliders reset to 0, 0
+          kSlider.value = 0;
+          tSlider.value = 0;
+          document.querySelectorAll(".temp-preset").forEach((b) => {
+            b.style.borderColor = b === btn ? "var(--accent)" : "var(--border)";
+            b.style.color = b === btn ? "var(--text)" : "var(--muted)";
+          });
+          renderTemp();
+        });
+      });
+
+      renderTemp();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const W = 380, H = 220;
+      const photoCanvas = document.getElementById("histPhotoCanvas");
+      const graphCanvas = document.getElementById("histGraphCanvas");
+      const expSlider = document.getElementById("histExpSlider");
+      const conSlider = document.getElementById("histConSlider");
+      const satSlider = document.getElementById("histSatSlider");
+      const expVal = document.getElementById("histExpVal");
+      const conVal = document.getElementById("histConVal");
+      const satVal = document.getElementById("histSatVal");
+      const statusLabel = document.getElementById("histStatusLabel");
+      const spreadNote = document.getElementById("histSpreadNote");
+      const clipBlackBadge = document.getElementById("clipBlackBadge");
+      const clipWhiteBadge = document.getElementById("clipWhiteBadge");
+      const clipOverlayCheck = document.getElementById("histClipOverlay");
+
+      let histMode = "rgb";
+
+      const base = document.createElement("canvas");
+      base.width = W; base.height = H;
+      const bctx = base.getContext("2d");
+
+      const sky = bctx.createLinearGradient(0, 0, 0, H * 0.58);
+      sky.addColorStop(0, "#1c48a6");
+      sky.addColorStop(0.55, "#4c84d4");
+      sky.addColorStop(1, "#e8b36d");
+      bctx.fillStyle = sky;
+      bctx.fillRect(0, 0, W, H * 0.58);
+
+      const sun = bctx.createRadialGradient(275, H * 0.44, 4, 275, H * 0.44, 72);
+      sun.addColorStop(0, "#fff2c6");
+      sun.addColorStop(0.35, "rgba(255, 206, 110, 0.78)");
+      sun.addColorStop(1, "rgba(255, 180, 90, 0)");
+      bctx.fillStyle = sun;
+      bctx.fillRect(190, 15, 175, 130);
+
+      bctx.fillStyle = "#3c5273";
+      bctx.beginPath();
+      bctx.moveTo(0, H * 0.58); bctx.lineTo(68, H * 0.36); bctx.lineTo(145, H * 0.49);
+      bctx.lineTo(225, H * 0.41); bctx.lineTo(310, H * 0.52); bctx.lineTo(W, H * 0.45);
+      bctx.lineTo(W, H * 0.58); bctx.closePath(); bctx.fill();
+
+      bctx.fillStyle = "#1f472d";
+      bctx.beginPath();
+      bctx.moveTo(0, H * 0.58); bctx.lineTo(95, H * 0.48); bctx.lineTo(195, H * 0.57);
+      bctx.lineTo(300, H * 0.50); bctx.lineTo(W, H * 0.56); bctx.lineTo(W, H);
+      bctx.lineTo(0, H); bctx.closePath(); bctx.fill();
+
+      const water = bctx.createLinearGradient(0, H * 0.62, 0, H);
+      water.addColorStop(0, "#5c80b2");
+      water.addColorStop(0.45, "#2f4e78");
+      water.addColorStop(1, "#142236");
+      bctx.fillStyle = water;
+      bctx.fillRect(0, H * 0.64, W, H * 0.36);
+
+      const refl = bctx.createLinearGradient(230, H * 0.64, 320, H);
+      refl.addColorStop(0, "rgba(255, 215, 120, 0.65)");
+      refl.addColorStop(1, "rgba(235, 165, 70, 0.10)");
+      bctx.fillStyle = refl;
+      bctx.fillRect(248, H * 0.64, 54, H * 0.36);
+
+      bctx.fillStyle = "#141820";
+      bctx.fillRect(0, H * 0.84, 130, H * 0.16);
+      bctx.fillStyle = "#b83b28";
+      bctx.fillRect(46, H * 0.75, 58, 18);
+
+      const baseData = bctx.getImageData(0, 0, W, H).data;
+
+      function renderHistogram() {
+        const ev = Number(expSlider.value);
+        const con = Number(conSlider.value);
+        const satPct = Number(satSlider.value);
+        const satMult = satPct / 100;
+        const showClip = clipOverlayCheck.checked;
+
+        expVal.textContent = (ev > 0 ? "+" : "") + ev.toFixed(1) + " EV";
+        conVal.textContent = con.toFixed(2) + "×";
+        satVal.textContent = satPct + "%";
+
+        const pctx = photoCanvas.getContext("2d");
+        const img = pctx.createImageData(W, H);
+        const dst = img.data;
+
+        const binsR = new Uint32Array(256);
+        const binsG = new Uint32Array(256);
+        const binsB = new Uint32Array(256);
+        const binsL = new Uint32Array(256);
+
+        const expMult = Math.pow(2, ev * 0.65);
+        let clippedBlack = 0, clippedWhite = 0;
+        const totalPx = W * H;
+
+        for (let i = 0; i < baseData.length; i += 4) {
+          let r = (baseData[i] / 255) * expMult;
+          let g = (baseData[i + 1] / 255) * expMult;
+          let b = (baseData[i + 2] / 255) * expMult;
+
+          // Contrast around mid-gray (0.5)
+          r = (r - 0.5) * con + 0.5;
+          g = (g - 0.5) * con + 0.5;
+          b = (b - 0.5) * con + 0.5;
+
+          // Saturation around pixel luminance
+          const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          r = luma + (r - luma) * satMult;
+          g = luma + (g - luma) * satMult;
+          b = luma + (b - luma) * satMult;
+
+          const r8 = Math.max(0, Math.min(255, Math.round(r * 255)));
+          const g8 = Math.max(0, Math.min(255, Math.round(g * 255)));
+          const b8 = Math.max(0, Math.min(255, Math.round(b * 255)));
+          const l8 = Math.max(0, Math.min(255, Math.round(0.2126 * r8 + 0.7152 * g8 + 0.0722 * b8)));
+
+          binsR[r8]++; binsG[g8]++; binsB[b8]++; binsL[l8]++;
+
+          const isBlackClip = l8 <= 2;
+          const isWhiteClip = l8 >= 253;
+          if (isBlackClip) clippedBlack++;
+          if (isWhiteClip) clippedWhite++;
+
+          if (showClip && isWhiteClip) {
+            dst[i] = 239; dst[i + 1] = 68; dst[i + 2] = 68; dst[i + 3] = 255;
+          } else if (showClip && isBlackClip) {
+            dst[i] = 56; dst[i + 1] = 189; dst[i + 2] = 248; dst[i + 3] = 255;
+          } else {
+            dst[i] = r8; dst[i + 1] = g8; dst[i + 2] = b8; dst[i + 3] = 255;
+          }
+        }
+        pctx.putImageData(img, 0, 0);
+
+        // Compute 2nd and 98th percentile of Luma to measure actual Contrast Spread width
+        let acc = 0, pLow = 0, pHigh = 255;
+        for (let k = 0; k < 256; k++) {
+          acc += binsL[k];
+          if (acc >= totalPx * 0.02 && pLow === 0) pLow = k;
+          if (acc >= totalPx * 0.98) { pHigh = k; break; }
+        }
+        const spreadPct = Math.round(((pHigh - pLow) / 255) * 100);
+        spreadNote.textContent = `Contrast Spread: ${spreadPct}% (Value ${Math.round((pLow / 255) * 100)}% → ${Math.round((pHigh / 255) * 100)}%)`;
+
+        const pctB = (clippedBlack / totalPx) * 100;
+        const pctW = (clippedWhite / totalPx) * 100;
+        clipBlackBadge.textContent = `▲ Blacks Clipped: ${pctB.toFixed(1)}%`;
+        clipBlackBadge.style.color = pctB > 1.5 ? "#38bdf8" : "var(--muted)";
+        clipWhiteBadge.textContent = `Whites Clipped: ${pctW.toFixed(1)}% ▲`;
+        clipWhiteBadge.style.color = pctW > 1.5 ? "#f87171" : "var(--muted)";
+
+        if (satPct <= 5) statusLabel.textContent = "0% Saturation · R, G & B Merged (Grayscale)";
+        else if (pctW > 3 && pctB > 3) statusLabel.textContent = "High Contrast · Clipping Both Ends";
+        else if (pctW > 3) statusLabel.textContent = "High Value · Highlights Clipping";
+        else if (pctB > 3) statusLabel.textContent = "Low Value · Shadows Crushed";
+        else if (spreadPct < 48) statusLabel.textContent = "Low Contrast · Narrow Spread (Flat)";
+        else if (satPct >= 150) statusLabel.textContent = "High Saturation · Wide RGB Separation";
+        else statusLabel.textContent = "Balanced · Healthy Value & Contrast Spread";
+
+        // Draw Histogram Graph
+        const gctx = graphCanvas.getContext("2d");
+        const gw = graphCanvas.width, gh = graphCanvas.height;
+        gctx.clearRect(0, 0, gw, gh);
+
+        // 5 Tonal Zone vertical dividers
+        gctx.strokeStyle = "rgba(255,255,255,0.08)";
+        gctx.lineWidth = 1;
+        for (let z = 1; z < 5; z++) {
+          const zx = (z / 5) * gw;
+          gctx.beginPath(); gctx.moveTo(zx, 0); gctx.lineTo(zx, gh); gctx.stroke();
+        }
+
+        // Normalize height
+        let maxBin = 1;
+        for (let k = 4; k < 252; k++) {
+          if (binsL[k] > maxBin) maxBin = binsL[k];
+          if (histMode === "rgb") maxBin = Math.max(maxBin, binsR[k], binsG[k], binsB[k]);
+        }
+        maxBin *= 1.15;
+
+        function drawChannel(bins, fill, stroke) {
+          gctx.beginPath();
+          gctx.moveTo(0, gh);
+          for (let k = 0; k < 256; k++) {
+            const x = (k / 255) * gw;
+            const y = gh - Math.min(1, bins[k] / maxBin) * (gh - 24);
+            gctx.lineTo(x, y);
+          }
+          gctx.lineTo(gw, gh);
+          gctx.closePath();
+          gctx.fillStyle = fill;
+          gctx.fill();
+          if (stroke) {
+            gctx.strokeStyle = stroke;
+            gctx.lineWidth = 1.2;
+            gctx.stroke();
+          }
+        }
+
+        if (histMode === "rgb") {
+          gctx.globalCompositeOperation = "screen";
+          drawChannel(binsR, "rgba(239, 68, 68, 0.45)", "rgba(239, 68, 68, 0.85)");
+          drawChannel(binsG, "rgba(34, 197, 94, 0.45)", "rgba(34, 197, 94, 0.85)");
+          drawChannel(binsB, "rgba(59, 130, 246, 0.48)", "rgba(96, 165, 250, 0.90)");
+          gctx.globalCompositeOperation = "source-over";
+          drawChannel(binsL, "rgba(255, 255, 255, 0.12)", "rgba(255, 255, 255, 0.65)");
+        } else {
+          drawChannel(binsL, "rgba(226, 232, 240, 0.42)", "rgba(255, 255, 255, 0.85)");
+        }
+
+        // Visual Contrast Spread Bracket at top of graph
+        const x1 = (pLow / 255) * gw;
+        const x2 = (pHigh / 255) * gw;
+        gctx.strokeStyle = "#facc15";
+        gctx.lineWidth = 1.6;
+        gctx.beginPath();
+        gctx.moveTo(x1, 10); gctx.lineTo(x2, 10);
+        gctx.moveTo(x1, 6); gctx.lineTo(x1, 14);
+        gctx.moveTo(x2, 6); gctx.lineTo(x2, 14);
+        gctx.stroke();
+        gctx.fillStyle = "#facc15";
+        gctx.font = "600 10px ui-monospace, monospace";
+        gctx.textAlign = "center";
+        gctx.fillText(`Contrast Spread: ${spreadPct}%`, (x1 + x2) / 2, 22);
+
+        // Update Exposure label with exact multiplier
+        expVal.textContent = `${ev > 0 ? "+" : ""}${ev.toFixed(1)} EV (×${expMult.toFixed(2)})`;
+
+        // Render 3 live Red, Green, Blue sample trackers on mini Saturation x Value squares
+        const trackersEl = document.getElementById("histRgbTrackers");
+        if (trackersEl) {
+          const SAMPLES = [
+            { name: "Red Sample",   rgb: [184, 59, 40], dot: "#ef4444" },
+            { name: "Green Sample", rgb: [31, 95, 52],  dot: "#22c55e" },
+            { name: "Blue Sample",  rgb: [28, 72, 166], dot: "#3b82f6" },
+          ];
+          const toHsv = (r8, g8, b8) => {
+            const rn = r8 / 255, gn = g8 / 255, bn = b8 / 255;
+            const mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+            let h = 0;
+            if (d > 1e-4) {
+              h = mx === rn ? ((gn - bn) / d) % 6 : mx === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+              h *= 60; if (h < 0) h += 360;
+            }
+            return [h, mx > 1e-4 ? (d / mx) * 100 : 0, mx * 100];
+          };
+          const transformSample = (rgb, eM, cM, sM) => {
+            let sr = ((rgb[0] / 255) * eM - 0.5) * cM + 0.5;
+            let sg = ((rgb[1] / 255) * eM - 0.5) * cM + 0.5;
+            let sb = ((rgb[2] / 255) * eM - 0.5) * cM + 0.5;
+            const sl = 0.2126 * sr + 0.7152 * sg + 0.0722 * sb;
+            sr = sl + (sr - sl) * sM;
+            sg = sl + (sg - sl) * sM;
+            sb = sl + (sb - sl) * sM;
+            return [
+              Math.max(0, Math.min(255, Math.round(sr * 255))),
+              Math.max(0, Math.min(255, Math.round(sg * 255))),
+              Math.max(0, Math.min(255, Math.round(sb * 255))),
+            ];
+          };
+          const buildPath = (rgb, fn) => {
+            const pts = [];
+            for (let j = 0; j <= 24; j++) {
+              const [pr, pg, pb] = fn(rgb, j / 24);
+              const [, ps, pv] = toHsv(pr, pg, pb);
+              pts.push(`${ps.toFixed(1)},${(100 - pv).toFixed(1)}`);
+            }
+            return pts.join(" ");
+          };
+          trackersEl.innerHTML = SAMPLES.map((s) => {
+            const [r8, g8, b8] = transformSample(s.rgb, expMult, con, satMult);
+            const [h0] = toHsv(s.rgb[0], s.rgb[1], s.rgb[2]);
+            const [, svS, svV] = toHsv(r8, g8, b8);
+            const clipped = (r8 >= 255 || g8 >= 255 || b8 >= 255);
+            const expPath = buildPath(s.rgb, (rgb, t) => transformSample(rgb, Math.pow(2, (-1.8 + t * 3.8) * 0.65), con, satMult));
+            const conPath = buildPath(s.rgb, (rgb, t) => transformSample(rgb, expMult, 0.35 + t * 1.75, satMult));
+            const satPath = buildPath(s.rgb, (rgb, t) => transformSample(rgb, expMult, con, t * 1.9));
+            return `
+              <div style="background: #12151d; border: 1px solid ${clipped ? "rgba(248, 113, 113, 0.7)" : "var(--border)"}; border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px;">
+                <div style="position: relative; width: 68px; height: 68px; border-radius: 6px; flex-shrink: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); background-color: hsl(${Math.round(h0)}, 100%, 50%); background-image: linear-gradient(to bottom, rgba(0,0,0,0), #000), linear-gradient(to right, #fff, rgba(255,255,255,0));">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <line x1="0" y1="50" x2="100" y2="50" stroke="#facc15" stroke-width="2" stroke-dasharray="5,4" stroke-opacity="0.85" />
+                    <polyline points="${satPath}" fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="${conPath}" fill="none" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="${expPath}" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <div style="position: absolute; left: ${svS.toFixed(1)}%; top: ${(100 - svV).toFixed(1)}%; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: rgb(${r8},${g8},${b8}); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.85);"></div>
+                </div>
+                <div style="font-size: 11.5px; font-family: ui-monospace, monospace; line-height: 1.45; min-width: 0; flex: 1;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                    <strong style="font-family: sans-serif; font-size: 12.5px; color: ${s.dot};">${s.name}</strong>
+                    <span style="color: ${clipped ? "#f87171" : "var(--muted)"};">${clipped ? "CLIP 255" : `V ${Math.round(svV)}%`}</span>
+                  </div>
+                  <div style="color: var(--text);">R:${r8} G:${g8} B:${b8}</div>
+                  <div style="color: var(--muted);">Sat: ${Math.round(svS)}% · Val: ${Math.round(svV)}%</div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      expSlider.addEventListener("input", renderHistogram);
+      conSlider.addEventListener("input", renderHistogram);
+      satSlider.addEventListener("input", renderHistogram);
+      clipOverlayCheck.addEventListener("change", renderHistogram);
+
+      document.querySelectorAll(".hist-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          expSlider.value = btn.dataset.val;
+          conSlider.value = btn.dataset.con;
+          satSlider.value = btn.dataset.sat;
+          document.querySelectorAll(".hist-preset").forEach((b) => {
+            b.style.borderColor = b === btn ? "var(--accent)" : "var(--border)";
+            b.style.color = b === btn ? "var(--text)" : "var(--muted)";
+          });
+          renderHistogram();
+        });
+      });
+
+      document.querySelectorAll(".hist-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          histMode = btn.dataset.mode;
+          document.querySelectorAll(".hist-mode-btn").forEach((b) => {
+            b.style.borderColor = b.dataset.mode === histMode ? "var(--accent)" : "var(--border)";
+            b.style.color = b.dataset.mode === histMode ? "var(--text)" : "var(--muted)";
+          });
+          renderHistogram();
+        });
+      });
+
+      renderHistogram();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const W = 380, H = 220;
+      const canvasA = document.getElementById("photoGlobal");
+      const canvasB = document.getElementById("photoProtected");
+      const hvlCanvas = document.getElementById("hvlCurveCanvas");
+      const expSlider = document.getElementById("blueExpSlider");
+      const satSlider = document.getElementById("satBoostSlider");
+      const expLabel = document.getElementById("blueExpLabel");
+      const valGlobalEv = document.getElementById("valGlobalEv");
+      const valSatBoost = document.getElementById("valSatBoost");
+      const hvlStatusText = document.getElementById("hvlStatusText");
+      const statA = document.getElementById("statA");
+      const statB = document.getElementById("statB");
+      const badgeA = document.getElementById("badgeA");
+
+      let satMode = "vibrance"; // "vibrance" or "saturation"
+
+      const baseCanvas = document.createElement("canvas");
+      baseCanvas.width = W;
+      baseCanvas.height = H;
+      const bctx = baseCanvas.getContext("2d");
+
+      function paintBaseScene() {
+        const sky = bctx.createLinearGradient(0, 0, 0, H * 0.60);
+        sky.addColorStop(0, "#0c2875");
+        sky.addColorStop(0.6, "#174bb5");
+        sky.addColorStop(1, "#2c6cd1");
+        bctx.fillStyle = sky;
+        bctx.fillRect(0, 0, W, H * 0.60);
+
+        bctx.fillStyle = "#163063";
+        bctx.beginPath();
+        bctx.moveTo(0, H * 0.60); bctx.lineTo(55, H * 0.42); bctx.lineTo(135, H * 0.52);
+        bctx.lineTo(215, H * 0.38); bctx.lineTo(295, H * 0.50); bctx.lineTo(W, H * 0.44);
+        bctx.lineTo(W, H * 0.60); bctx.closePath(); bctx.fill();
+
+        bctx.fillStyle = "#1f7a3e";
+        [24, 44, 66, 222, 242, 344, 362].forEach((tx, idx) => {
+          const th = 22 + (idx % 3) * 7;
+          bctx.beginPath();
+          bctx.moveTo(tx, H * 0.60 - th);
+          bctx.lineTo(tx - 12, H * 0.60);
+          bctx.lineTo(tx + 12, H * 0.60);
+          bctx.closePath();
+          bctx.fill();
+        });
+
+        bctx.fillStyle = "#d9a716";
+        bctx.fillRect(264, H * 0.48, 56, 28);
+        bctx.fillStyle = "#c92a2a";
+        bctx.beginPath();
+        bctx.moveTo(256, H * 0.48); bctx.lineTo(292, H * 0.37); bctx.lineTo(328, H * 0.48);
+        bctx.closePath(); bctx.fill();
+        bctx.fillStyle = "#facc15";
+        bctx.fillRect(284, H * 0.52, 16, 12);
+
+        const lake = bctx.createLinearGradient(0, H * 0.60, 0, H);
+        lake.addColorStop(0, "#1c4ea6");
+        lake.addColorStop(0.55, "#113580");
+        lake.addColorStop(1, "#091f52");
+        bctx.fillStyle = lake;
+        bctx.fillRect(0, H * 0.60, W, H * 0.40);
+
+        for (let i = 0; i < 6; i++) {
+          bctx.fillStyle = `rgba(234, 179, 8, ${0.42 - i * 0.05})`;
+          bctx.fillRect(274 + Math.sin(i * 2) * 3, H * 0.64 + i * 7, 36 - i * 3, 3);
+        }
+
+        bctx.fillStyle = "#144be0";
+        bctx.beginPath();
+        bctx.moveTo(58, H * 0.76); bctx.lineTo(176, H * 0.76);
+        bctx.lineTo(156, H * 0.87); bctx.lineTo(74, H * 0.87);
+        bctx.closePath(); bctx.fill();
+        bctx.fillStyle = "#2968ff";
+        bctx.fillRect(66, H * 0.74, 102, 4);
+
+        bctx.beginPath();
+        bctx.arc(116, H * 0.815, 7, 0, Math.PI * 2);
+        bctx.strokeStyle = "#dc2626";
+        bctx.lineWidth = 4;
+        bctx.stroke();
+      }
+
+      paintBaseScene();
+      const baseData = bctx.getImageData(0, 0, W, H).data;
+
+      function srgbToLin(c) { const v = c / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      function linToSrgb(v) { const c = Math.max(0, Math.min(1, v)); return Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255); }
+
+      function rgbToHueSat(r, g, b) {
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        if (d < 1e-4) return [0, 0];
+        let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        h *= 60; if (h < 0) h += 360;
+        return [h, d / max];
+      }
+
+      // Precompute exact perceptual peak lightness L (0..1) for every Hue degree 0..359
+      const PEAK_L_360 = new Float32Array(360);
+      for (let deg = 0; deg < 360; deg++) {
+        const x = 1 - Math.abs(((deg / 60) % 2) - 1);
+        let r = 0, g = 0, b = 0;
+        if (deg < 60) [r, g, b] = [1, x, 0];
+        else if (deg < 120) [r, g, b] = [x, 1, 0];
+        else if (deg < 180) [r, g, b] = [0, 1, x];
+        else if (deg < 240) [r, g, b] = [0, x, 1];
+        else if (deg < 300) [r, g, b] = [x, 0, 1];
+        else [r, g, b] = [1, 0, x];
+        const lr = srgbToLin(r * 255), lg = srgbToLin(g * 255), lb = srgbToLin(b * 255);
+        const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+        const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+        const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+        PEAK_L_360[deg] = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+      }
+
+      // Continuous 360° Hue vs. Luma EV shift based on each hue's natural peak lightness
+      function autoLumaShift(deg, gEv) {
+        const pL = PEAK_L_360[((Math.round(deg) % 360) + 360) % 360];
+        if (gEv > 0) {
+          // Bright scene: dark-peaking hues (Blue 0.45, Red 0.63) dip strongly; bright-peaking (Yellow 0.97) stay near 0
+          const w = Math.max(0.05, Math.min(0.92, (0.96 - pL) / 0.54));
+          return -gEv * w;
+        } else if (gEv < 0) {
+          // Dark scene: bright-peaking hues (Yellow 0.97, Green 0.87) lift strongly; dark-peaking (Blue 0.45) stay near 0
+          const w = Math.max(0.05, Math.min(0.94, (pL - 0.42) / 0.54));
+          return -gEv * w;
+        }
+        return 0;
+      }
+
+      function linRgbToOkC(r, g, b) {
+        const l = Math.cbrt(Math.max(0, 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b));
+        const m = Math.cbrt(Math.max(0, 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b));
+        const s = Math.cbrt(Math.max(0, 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b));
+        const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+        const bk = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+        return Math.sqrt(a * a + bk * bk);
+      }
+
+      // Precompute per-pixel hue index (0..359) and saturation weight once
+      const pxHue = new Uint16Array(W * H);
+      const pxSatW = new Float32Array(W * H);
+      for (let p = 0; p < W * H; p++) {
+        const [hue, sat] = rgbToHueSat(baseData[p * 4] / 255, baseData[p * 4 + 1] / 255, baseData[p * 4 + 2] / 255);
+        pxHue[p] = Math.round(hue) % 360;
+        pxSatW[p] = Math.max(0, Math.min(1, (sat - 0.10) * 2.2));
+      }
+
+      function drawCurves(gEv, satPct) {
+        const ctx = hvlCanvas.getContext("2d");
+        const w = hvlCanvas.width, h = hvlCanvas.height;
+        const midY = h * 0.48;
+        const scaleY = h * 0.20;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0.00, "rgba(239, 68, 68, 0.22)");
+        grad.addColorStop(0.16, "rgba(234, 179, 8, 0.24)");
+        grad.addColorStop(0.33, "rgba(34, 197, 94, 0.20)");
+        grad.addColorStop(0.50, "rgba(6, 182, 212, 0.20)");
+        grad.addColorStop(0.66, "rgba(59, 130, 246, 0.26)");
+        grad.addColorStop(0.83, "rgba(168, 85, 247, 0.22)");
+        grad.addColorStop(1.00, "rgba(239, 68, 68, 0.22)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Flat neutral line
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 1. Hue vs. Sat / Vibrance curve (dashed pink)
+        ctx.save();
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let px = 0; px <= w; px += 2) {
+          const deg = Math.round((px / w) * 359);
+          // In Vibrance mode, protect skin-tone / warm-red-orange hues slightly & boost weaker hues more
+          const pL = PEAK_L_360[deg];
+          const vibWeight = satMode === "vibrance" ? (0.65 + 0.55 * Math.abs(pL - 0.72)) : 1.0;
+          const shift = (satPct / 100) * 1.45 * vibWeight;
+          const py = Math.max(8, Math.min(h - 15, midY - shift * scaleY));
+          if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Continuous 360° Auto Hue vs. Luma curve (solid white)
+        ctx.beginPath();
+        for (let px = 0; px <= w; px += 2) {
+          const deg = (px / w) * 360;
+          const evShift = autoLumaShift(deg, gEv);
+          const py = Math.max(8, Math.min(h - 15, midY - evShift * scaleY));
+          if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        // Reference dots along 360° (Red, Yellow, Green, Cyan, Blue, Magenta)
+        [[0, "#ef4444"], [60, "#facc15"], [120, "#22c55e"], [180, "#06b6d4"], [240, "#60a5fa"], [300, "#ec4899"]].forEach(([deg, col]) => {
+          const cx = (deg / 360) * w;
+          const cy = Math.max(8, Math.min(h - 15, midY - autoLumaShift(deg, gEv) * scaleY));
+          ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
+        });
+
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "11px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        [["Red", 18], ["Yellow", 60], ["Green", 120], ["Cyan", 180], ["Blue", 240], ["Magenta", 300]].forEach(([lbl, d]) => {
+          ctx.fillText(lbl, (d / 360) * w, h - 4);
+        });
+      }
+
+      function fmtEv(v) { return (v > 0 ? "+" : "") + v.toFixed(1) + " EV"; }
+
+      function renderPhotos() {
+        const gEv = Number(expSlider.value);
+        const satPct = Number(satSlider.value);
+
+        valGlobalEv.textContent = fmtEv(gEv);
+        valSatBoost.textContent = (satPct > 0 ? "+" : "") + satPct + "%";
+        expLabel.textContent = `Global: ${fmtEv(gEv)} · Auto 360° Luma · ${satMode === "vibrance" ? "Vibrance" : "Sat"}: ${(satPct > 0 ? "+" : "") + satPct}%`;
+
+        if (gEv > 0.05) {
+          hvlStatusText.textContent = `Bright scene: auto-dipping dark-peaking hues (Blue ${fmtEv(autoLumaShift(240, gEv))}, Red ${fmtEv(autoLumaShift(0, gEv))})`;
+        } else if (gEv < -0.05) {
+          hvlStatusText.textContent = `Dark scene: auto-lifting bright-peaking hues (Yellow ${fmtEv(autoLumaShift(60, gEv))}, Green ${fmtEv(autoLumaShift(120, gEv))})`;
+        } else {
+          hvlStatusText.textContent = `Neutral exposure: 360° Hue vs. Luma stays flat`;
+        }
+
+        drawCurves(gEv, satPct);
+
+        // Precompute 360-entry gain LUT for Image B
+        const lumaShiftLut = new Float32Array(360);
+        for (let d = 0; d < 360; d++) lumaShiftLut[d] = autoLumaShift(d, gEv);
+
+        const gainA = Math.pow(2, gEv);
+        const satAmt = satPct / 100;
+        const ctxA = canvasA.getContext("2d");
+        const ctxB = canvasB.getContext("2d");
+        const imgA = ctxA.createImageData(W, H);
+        const imgB = ctxB.createImageData(W, H);
+        const dA = imgA.data, dB = imgB.data;
+
+        const sumsA = { b: 0, r: 0, g: 0, y: 0 }, sumsB = { b: 0, r: 0, g: 0, y: 0 };
+        const cnts = { b: 0, r: 0, g: 0, y: 0 };
+
+        for (let p = 0; p < W * H; p++) {
+          const i = p * 4;
+          const r0 = srgbToLin(baseData[i]);
+          const g0 = srgbToLin(baseData[i + 1]);
+          const b0 = srgbToLin(baseData[i + 2]);
+
+          // Photo A: Global Exposure only
+          const rA = Math.min(1, r0 * gainA);
+          const gA = Math.min(1, g0 * gainA);
+          const bA = Math.min(1, b0 * gainA);
+          dA[i] = linToSrgb(rA); dA[i + 1] = linToSrgb(gA); dA[i + 2] = linToSrgb(bA); dA[i + 3] = 255;
+
+          // Photo B: Global Exposure + continuous 360° Auto Hue vs. Luma
+          const hIdx = pxHue[p];
+          const sw = pxSatW[p];
+          const gainB = Math.pow(2, gEv + lumaShiftLut[hIdx] * sw);
+          let rB = Math.min(1, r0 * gainB);
+          let gB = Math.min(1, g0 * gainB);
+          let bB = Math.min(1, b0 * gainB);
+
+          // Apply Saturation or Vibrance (smart perceptual boost) on Photo B
+          if (satAmt !== 0) {
+            const luma = 0.2126 * rB + 0.7152 * gB + 0.0722 * bB;
+            const maxC = Math.max(rB, gB, bB);
+            const minC = Math.min(rB, gB, bB);
+            const curSat = maxC > 1e-4 ? (maxC - minC) / maxC : 0;
+            // Vibrance boosts muted colors more and protects already-vivid colors from clipping
+            const effSat = satMode === "vibrance" ? satAmt * (1 - curSat * 0.65) : satAmt;
+            const mult = Math.max(0, 1 + effSat);
+            rB = Math.max(0, Math.min(1, luma + (rB - luma) * mult));
+            gB = Math.max(0, Math.min(1, luma + (gB - luma) * mult));
+            bB = Math.max(0, Math.min(1, luma + (bB - luma) * mult));
+          }
+
+          dB[i] = linToSrgb(rB); dB[i + 1] = linToSrgb(gB); dB[i + 2] = linToSrgb(bB); dB[i + 3] = 255;
+
+          if ((p & 7) === 0 && sw > 0.6) {
+            let bucket = null;
+            if (hIdx >= 200 && hIdx <= 255) bucket = "b";
+            else if (hIdx >= 35 && hIdx <= 68) bucket = "y";
+            else if (hIdx >= 100 && hIdx <= 155) bucket = "g";
+            else if (hIdx <= 18 || hIdx >= 342) bucket = "r";
+            if (bucket) {
+              sumsA[bucket] += linRgbToOkC(rA, gA, bA);
+              sumsB[bucket] += linRgbToOkC(rB, gB, bB);
+              cnts[bucket]++;
+            }
+          }
+        }
+
+        ctxA.putImageData(imgA, 0, 0);
+        ctxB.putImageData(imgB, 0, 0);
+
+        const fmtStat = (s) =>
+          `B:${(cnts.b ? s.b / cnts.b : 0).toFixed(2)} · R:${(cnts.r ? s.r / cnts.r : 0).toFixed(2)} · G:${(cnts.g ? s.g / cnts.g : 0).toFixed(2)} · Y:${(cnts.y ? s.y / cnts.y : 0).toFixed(2)}`;
+        statA.textContent = fmtStat(sumsA);
+        statB.textContent = fmtStat(sumsB);
+
+        if (gEv > 0.7) { badgeA.textContent = "Blue/Red Washed"; badgeA.style.color = "#f87171"; }
+        else if (gEv < -0.5) { badgeA.textContent = "Yellow/Green Dark"; badgeA.style.color = "#fbbf24"; }
+        else { badgeA.textContent = "Balanced"; badgeA.style.color = "#98a2b8"; }
+      }
+
+      expSlider.addEventListener("input", renderPhotos);
+      satSlider.addEventListener("input", renderPhotos);
+      document.querySelectorAll(".hvl-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          expSlider.value = btn.dataset.g;
+          renderPhotos();
+        });
+      });
+      document.querySelectorAll(".sat-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          satMode = btn.dataset.mode;
+          document.querySelectorAll(".sat-mode-btn").forEach((b) => {
+            b.style.borderColor = b.dataset.mode === satMode ? "#ec4899" : "var(--border)";
+            b.style.color = b.dataset.mode === satMode ? "var(--text)" : "var(--muted)";
+          });
+          renderPhotos();
+        });
+      });
+
+      renderPhotos();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const HUES = [
+        { id: "red",     deg: 0,   name: "Red",     stroke: "#ef4444", active: true },
+        { id: "orange",  deg: 30,  name: "Orange",  stroke: "#f97316", active: false },
+        { id: "yellow",  deg: 60,  name: "Yellow",  stroke: "#eab308", active: true },
+        { id: "green",   deg: 120, name: "Green",   stroke: "#22c55e", active: true },
+        { id: "cyan",    deg: 180, name: "Cyan",    stroke: "#06b6d4", active: false },
+        { id: "blue",    deg: 240, name: "Blue",    stroke: "#3b82f6", active: true },
+        { id: "violet",  deg: 275, name: "Violet",  stroke: "#a855f7", active: true },
+        { id: "magenta", deg: 300, name: "Magenta", stroke: "#ec4899", active: false },
+      ];
+
+      function hsvPureToLinearRgb(deg) {
+        const h = ((deg % 360) + 360) % 360;
+        const x = 1 - Math.abs(((h / 60) % 2) - 1);
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [1, x, 0];
+        else if (h < 120) [r, g, b] = [x, 1, 0];
+        else if (h < 180) [r, g, b] = [0, 1, x];
+        else if (h < 240) [r, g, b] = [0, x, 1];
+        else if (h < 300) [r, g, b] = [x, 0, 1];
+        else [r, g, b] = [1, 0, x];
+        const toLin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        return [toLin(r), toLin(g), toLin(b)];
+      }
+
+      function hueDegToOklchHue(deg) {
+        const [r, g, b] = hsvPureToLinearRgb(deg);
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+        const bk = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+        let h = (Math.atan2(bk, a) * 180) / Math.PI;
+        if (h < 0) h += 360;
+        return h;
+      }
+
+      function oklchToLinearRgb(L, C, hDeg) {
+        const rad = (hDeg * Math.PI) / 180;
+        const a = C * Math.cos(rad);
+        const b = C * Math.sin(rad);
+        const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+        const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+        const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+        const l = l_ * l_ * l_;
+        const m = m_ * m_ * m_;
+        const s = s_ * s_ * s_;
+        return [
+          +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+        ];
+      }
+
+      function inGamut(rgb) {
+        return rgb[0] >= -0.0005 && rgb[0] <= 1.0005 &&
+               rgb[1] >= -0.0005 && rgb[1] <= 1.0005 &&
+               rgb[2] >= -0.0005 && rgb[2] <= 1.0005;
+      }
+
+      function maxChromaAt(L, okH) {
+        if (L <= 0.002 || L >= 0.998) return 0;
+        let lo = 0, hi = 0.34;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          if (inGamut(oklchToLinearRgb(L, mid, okH))) lo = mid;
+          else hi = mid;
+        }
+        return lo;
+      }
+
+      function computeCurve(okH) {
+        const pts = [];
+        let peakL = 50, peakC = 0;
+        for (let l = 0; l <= 100; l++) {
+          const c = maxChromaAt(l / 100, okH);
+          pts.push(c);
+          if (c > peakC) { peakC = c; peakL = l; }
+        }
+        return { pts, peakL, peakC };
+      }
+
+      function linToHex(rgb) {
+        const gm = (c) => {
+          const v = Math.max(0, Math.min(1, c));
+          return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+        };
+        return "#" + rgb.map((c) => Math.round(gm(c) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+      }
+
+      // Precompute the 8 reference hue curves
+      HUES.forEach((hue) => {
+        hue.okH = hueDegToOklchHue(hue.deg);
+        const res = computeCurve(hue.okH);
+        hue.pts = res.pts;
+        hue.peakL = res.peakL;
+        hue.peakC = res.peakC;
+      });
+
+      const hueSlider = document.getElementById("chromaHueSlider");
+      const sweepPeakBadge = document.getElementById("sweepPeakBadge");
+      const slider = document.getElementById("chromaLightSlider");
+      const label = document.getElementById("chromaLightLabel");
+      const togglesWrap = document.getElementById("chromaHueToggles");
+      const grid = document.getElementById("chromaGrid");
+      const canvas = document.getElementById("chromaCurveCanvas");
+      const PAD = { left: 48, right: 18, top: 18, bottom: 34 };
+
+      function buildToggles() {
+        togglesWrap.innerHTML = HUES.map((hue) => `
+          <button type="button" class="gamut-pill ${hue.active ? "" : "off"}" data-hue-id="${hue.id}">
+            <span class="gamut-swatch" style="background: ${hue.stroke};"></span>
+            ${hue.deg}° ${hue.name} <span style="opacity: 0.65; font-family: ui-monospace, monospace;">(L${hue.peakL}%)</span>
+          </button>
+        `).join("");
+
+        togglesWrap.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = HUES.find((h) => h.id === btn.dataset.hueId);
+            if (!target) return;
+            target.active = !target.active;
+            btn.classList.toggle("off", !target.active);
+            renderChroma();
+          });
+        });
+      }
+
+      function drawCurves(lPct, sweepDeg, sweepData, sweepHex) {
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const plotW = w - PAD.left - PAD.right;
+        const plotH = h - PAD.top - PAD.bottom;
+        const maxC = 0.34;
+        const xOf = (l) => PAD.left + (l / 100) * plotW;
+        const yOf = (c) => PAD.top + (1 - c / maxC) * plotH;
+        const baseY = yOf(0);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal grid lines
+        ctx.strokeStyle = "rgba(255,255,255,0.07)";
+        ctx.lineWidth = 1;
+        [0.1, 0.2, 0.3].forEach((cVal) => {
+          const y = yOf(cVal);
+          ctx.beginPath(); ctx.moveTo(PAD.left, y); ctx.lineTo(w - PAD.right, y); ctx.stroke();
+          ctx.fillStyle = "#98a2b8";
+          ctx.font = "11px ui-monospace, monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(cVal.toFixed(1), PAD.left - 8, y + 4);
+        });
+
+        // Grayscale baseline bar at Chroma = 0
+        const grad = ctx.createLinearGradient(PAD.left, 0, w - PAD.right, 0);
+        grad.addColorStop(0, "#000000");
+        grad.addColorStop(0.5, "#808080");
+        grad.addColorStop(1, "#ffffff");
+        ctx.fillStyle = grad;
+        ctx.fillRect(PAD.left, baseY - 2, plotW, 5);
+
+        ctx.fillStyle = "#98a2b8";
+        ctx.font = "11px ui-monospace, monospace";
+        ctx.textAlign = "right";
+        ctx.fillText("0 (Gray)", PAD.left - 8, baseY + 4);
+
+        // Active reference hue curves
+        HUES.filter((hue) => hue.active).forEach((hue) => {
+          ctx.beginPath();
+          hue.pts.forEach((c, l) => {
+            if (l === 0) ctx.moveTo(xOf(l), yOf(c));
+            else ctx.lineTo(xOf(l), yOf(c));
+          });
+          ctx.strokeStyle = hue.stroke;
+          ctx.globalAlpha = 0.65;
+          ctx.lineWidth = 1.9;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        });
+
+        // Highlighted Sweep Hue Curve
+        ctx.beginPath();
+        ctx.moveTo(xOf(0), baseY);
+        sweepData.pts.forEach((c, l) => ctx.lineTo(xOf(l), yOf(c)));
+        ctx.lineTo(xOf(100), baseY);
+        ctx.closePath();
+        ctx.fillStyle = sweepHex + "24";
+        ctx.fill();
+
+        ctx.beginPath();
+        sweepData.pts.forEach((c, l) => {
+          if (l === 0) ctx.moveTo(xOf(l), yOf(c));
+          else ctx.lineTo(xOf(l), yOf(c));
+        });
+        ctx.strokeStyle = sweepHex;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+
+        // Peak marker for Sweep Hue
+        const px = xOf(sweepData.peakL);
+        const py = yOf(sweepData.peakC);
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fillStyle = sweepHex;
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Vertical Lightness cursor line
+        const curX = xOf(lPct);
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.6)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(curX, PAD.top); ctx.lineTo(curX, baseY); ctx.stroke();
+        ctx.restore();
+
+        // Gray baseline dot
+        const L = lPct / 100;
+        const grayHex = linToHex(oklchToLinearRgb(L, 0, 0));
+        ctx.beginPath(); ctx.arc(curX, baseY, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = grayHex; ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8; ctx.stroke();
+
+        // Dots on active reference curves
+        HUES.filter((hue) => hue.active).forEach((hue) => {
+          const cVal = hue.pts[Math.round(lPct)] || 0;
+          const dotHex = linToHex(oklchToLinearRgb(L, cVal, hue.okH));
+          ctx.beginPath(); ctx.arc(curX, yOf(cVal), 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = dotHex; ctx.fill();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.6; ctx.stroke();
+        });
+
+        // X-axis labels
+        ctx.fillStyle = "#98a2b8";
+        ctx.font = "11px ui-monospace, monospace";
+        ctx.textAlign = "left"; ctx.fillText("0% Black", PAD.left, h - 10);
+        ctx.textAlign = "center"; ctx.fillText("50% Gray (Lightness)", PAD.left + plotW / 2, h - 10);
+        ctx.textAlign = "right"; ctx.fillText("100% White", w - PAD.right, h - 10);
+      }
+
+      function renderChroma() {
+        const lPct = Number(slider.value);
+        const L = lPct / 100;
+        const sweepDeg = Number(hueSlider.value);
+        const sweepOkH = hueDegToOklchHue(sweepDeg);
+        const sweepData = computeCurve(sweepOkH);
+        const sweepHex = linToHex(hsvPureToLinearRgb(sweepDeg));
+        const grayHex = linToHex(oklchToLinearRgb(L, 0, 0));
+
+        label.textContent = `Lightness: ${lPct}% · Sweep Hue: ${sweepDeg}°`;
+        sweepPeakBadge.textContent = `${sweepDeg}° → Peak at L ${sweepData.peakL}% (C ${sweepData.peakC.toFixed(2)})`;
+
+        drawCurves(lPct, sweepDeg, sweepData, sweepHex);
+
+        const activeHues = HUES.filter((h) => h.active);
+        grid.innerHTML = activeHues.map((item) => {
+          const cMax = item.pts[Math.round(lPct)] || 0;
+          const colorHex = linToHex(oklchToLinearRgb(L, cMax, item.okH));
+          const cPct = Math.min(100, Math.round((cMax / 0.32) * 100));
+          const isPeak = Math.abs(lPct - item.peakL) <= 4;
+          return `
+            <div style="background: var(--surface-2); border: 1px solid ${isPeak ? "var(--accent)" : "var(--border)"}; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 13px;">${item.deg}° ${item.name}</strong>
+                <span style="font-size: 11px; font-family: ui-monospace, monospace; color: ${isPeak ? "var(--accent)" : "var(--muted)"};">
+                  C ${cMax.toFixed(2)}${isPeak ? " ★" : ""}
+                </span>
+              </div>
+              <div style="display: grid; grid-template-columns: 44px 1fr; height: 42px; border-radius: 7px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);">
+                <div style="background: ${grayHex};"></div>
+                <div style="background: ${colorHex}; display: flex; align-items: flex-end; justify-content: flex-end; padding: 3px 5px;">
+                  <span style="font-size: 10px; font-family: ui-monospace, monospace; background: rgba(0,0,0,0.55); color: #fff; padding: 1px 4px; border-radius: 4px;">${colorHex}</span>
+                </div>
+              </div>
+              <div style="height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;">
+                <div style="height: 100%; width: ${cPct}%; background: ${colorHex}; border-radius: 999px;"></div>
+              </div>
+              <div style="font-size: 11px; color: var(--muted);">Peak Chroma at <strong style="color: var(--text);">L ${item.peakL}%</strong></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function scrubCanvas(e) {
+        const rect = canvas.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const plotW = canvas.width - PAD.left - PAD.right;
+        slider.value = Math.max(1, Math.min(99, Math.round(((px - PAD.left) / plotW) * 100)));
+        renderChroma();
+      }
+      let canvasDragging = false;
+      canvas.addEventListener("pointerdown", (e) => {
+        canvasDragging = true;
+        canvas.setPointerCapture(e.pointerId);
+        scrubCanvas(e);
+      });
+      canvas.addEventListener("pointermove", (e) => { if (canvasDragging) scrubCanvas(e); });
+      canvas.addEventListener("pointerup", () => { canvasDragging = false; });
+
+      slider.addEventListener("input", renderChroma);
+      hueSlider.addEventListener("input", renderChroma);
+
+      document.getElementById("chromaModeRYB").addEventListener("click", () => {
+        HUES.forEach((h) => { h.active = ["red", "yellow", "blue"].includes(h.id); });
+        buildToggles();
+        renderChroma();
+      });
+      document.getElementById("chromaModeAll").addEventListener("click", () => {
+        HUES.forEach((h) => { h.active = true; });
+        buildToggles();
+        renderChroma();
+      });
+
+      buildToggles();
+      renderChroma();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      let H = 215;
+      let S = 75;
+      let V = 85;
+      let currentNm = 465;
+
+      const spectrumSlider = document.getElementById("spectrumSlider");
+      const spectrumLabel = document.getElementById("spectrumLabel");
+      const wheelCanvas = document.getElementById("hueWheel");
+      const wheelReadout = document.getElementById("wheelReadout");
+      const cieCanvas = document.getElementById("cieCanvas");
+      const gamutInfo = document.getElementById("gamutInfo");
+
+      const svSquare = document.getElementById("svSquare");
+      const svCursor = document.getElementById("svCursor");
+      const guideV = document.getElementById("guideV");
+      const guideH = document.getElementById("guideH");
+      const resultSwatch = document.getElementById("resultSwatch");
+      const pureHueSwatch = document.getElementById("pureHueSwatch");
+      const barH = document.getElementById("barH");
+      const barS = document.getElementById("barS");
+      const barV = document.getElementById("barV");
+      const outH = document.getElementById("outH");
+      const outS = document.getElementById("outS");
+      const outV = document.getElementById("outV");
+      const outHex = document.getElementById("outHex");
+      const stateNote = document.getElementById("stateNote");
+
+      const visibleSpaces = {
+        eye: true,
+        acesAp0: true,
+        acesCg: true,
+        rec2020: true,
+        adobeRgb: false,
+        p3: true,
+        rec709: true,
+      };
+
+      const SPACE_INFO = {
+        eye: "Human Eye (CIE 1931): 100% of visible chromaticities (380–700 nm).",
+        acesAp0: "ACES AP0 (2065-1): Archival cinema interchange space — encloses 100% of human vision using imaginary primaries.",
+        acesCg: "ACEScg (AP1): Cinema VFX, CGI & color grading working space (~68% of CIE 1931).",
+        rec2020: "Rec. 2020: UHD / 4K / 8K HDR broadcast standard (~63% of CIE 1931).",
+        adobeRgb: "Adobe RGB (1998): Photography & print-prep space with expanded greens and cyans (~52%).",
+        p3: "DCI-P3: Digital cinema projection & modern wide-gamut displays (~45%).",
+        rec709: "Rec. 709 / sRGB: Standard HD video and web primaries (~36% of CIE 1931).",
+      };
+
+      // Approximate mapping between wavelength (380-700nm) and Hue angle (275° -> 0°)
+      function nmToHue(nm) {
+        const t = Math.max(0, Math.min(1, (nm - 380) / (700 - 380)));
+        return Math.round(275 * (1 - t));
+      }
+
+      function hueToNm(h) {
+        const hh = ((h % 360) + 360) % 360;
+        if (hh > 285 && hh < 350) return null; // Non-spectral magenta/purple
+        const clamped = hh >= 350 ? 0 : Math.min(275, hh);
+        return Math.round(700 - (clamped / 275) * (700 - 380));
+      }
+
+      function hueName(deg) {
+        const h = ((deg % 360) + 360) % 360;
+        if (h < 15 || h >= 345) return "Red";
+        if (h < 45) return "Orange";
+        if (h < 70) return "Yellow";
+        if (h < 150) return "Green";
+        if (h < 200) return "Cyan";
+        if (h < 255) return "Blue";
+        if (h < 290) return "Violet / Purple";
+        return "Magenta (Non-spectral)";
+      }
+
+      function hsvToRgb(h, s, v) {
+        const sn = s / 100;
+        const vn = v / 100;
+        const c = vn * sn;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = vn - c;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [c, x, 0];
+        else if (h < 120) [r, g, b] = [x, c, 0];
+        else if (h < 180) [r, g, b] = [0, c, x];
+        else if (h < 240) [r, g, b] = [0, x, c];
+        else if (h < 300) [r, g, b] = [x, 0, c];
+        else [r, g, b] = [c, 0, x];
+        return [
+          Math.round((r + m) * 255),
+          Math.round((g + m) * 255),
+          Math.round((b + m) * 255),
+        ];
+      }
+
+      function rgbToHex(r, g, b) {
+        return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+      }
+
+      function describeState(s, v) {
+        if (v <= 8) return "<strong>Near Black:</strong> Value is close to 0%, so lack of light dominates regardless of saturation.";
+        if (s <= 8 && v >= 92) return "<strong>Near White:</strong> High value with almost zero saturation removes the hue's purity.";
+        if (s <= 12) return "<strong>Neutral Gray:</strong> Saturation near 0% strips away the hue, leaving only brightness (value).";
+        if (s >= 88 && v >= 88) return "<strong>Pure Hue:</strong> Full saturation and full value produce the most vivid version of the hue.";
+        if (s < 45 && v >= 75) return "<strong>Tint / Pastel:</strong> Lower saturation shifts the hue toward white while keeping value high.";
+        if (v < 45) return "<strong>Deep Shade:</strong> Lowering value pulls the color down toward black.";
+        return "<strong>Balanced Tone:</strong> Moderate saturation and value soften the pure hue without losing its identity.";
+      }
+
+      // --- Draw Hue Wheel ---
+      function drawHueWheel() {
+        const ctx = wheelCanvas.getContext("2d");
+        const w = wheelCanvas.width;
+        const h = wheelCanvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const outerR = 96;
+        const innerR = 62;
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (let deg = 0; deg < 360; deg++) {
+          const start = ((deg - 90) * Math.PI) / 180;
+          const end = ((deg - 88.5) * Math.PI) / 180;
+          ctx.beginPath();
+          ctx.arc(cx, cy, outerR, start, end);
+          ctx.arc(cx, cy, innerR, end, start, true);
+          ctx.closePath();
+          ctx.fillStyle = `hsl(${deg}, 100%, 50%)`;
+          ctx.fill();
+        }
+
+        // Subtle bracket for non-spectral magenta zone (290° - 345°)
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.45)";
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR + 7, ((290 - 90) * Math.PI) / 180, ((345 - 90) * Math.PI) / 180);
+        ctx.stroke();
+        ctx.restore();
+
+        // Center preview swatch
+        const pureHex = rgbToHex(...hsvToRgb(H % 360, 100, 100));
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR - 12, 0, Math.PI * 2);
+        ctx.fillStyle = pureHex;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Center text
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 14px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0,0,0,0.7)";
+        ctx.shadowBlur = 4;
+        ctx.fillText(`${Math.round(H)}°`, cx, cy);
+        ctx.shadowBlur = 0;
+
+        // Active marker on ring
+        const rad = ((H - 90) * Math.PI) / 180;
+        const midR = (outerR + innerR) / 2;
+        const mx = cx + Math.cos(rad) * midR;
+        const my = cy + Math.sin(rad) * midR;
+        ctx.beginPath();
+        ctx.arc(mx, my, 10, 0, Math.PI * 2);
+        ctx.fillStyle = pureHex;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(0,0,0,0.7)";
+        ctx.stroke();
+      }
+
+      // --- Draw CIE 1931 Chromaticity Diagram ---
+      const SPECTRAL_LOCUS = [
+        [380, 0.1741, 0.0050],
+        [420, 0.1714, 0.0051],
+        [440, 0.1644, 0.0109],
+        [460, 0.1440, 0.0297],
+        [470, 0.1241, 0.0578],
+        [480, 0.0913, 0.1327],
+        [490, 0.0454, 0.2950],
+        [500, 0.0082, 0.5384],
+        [510, 0.0139, 0.7502],
+        [520, 0.0743, 0.8338],
+        [530, 0.1547, 0.8059],
+        [540, 0.2296, 0.7543],
+        [550, 0.3016, 0.6923],
+        [560, 0.3731, 0.6245],
+        [570, 0.4441, 0.5547],
+        [580, 0.5125, 0.4866],
+        [590, 0.5752, 0.4242],
+        [600, 0.6270, 0.3725],
+        [610, 0.6658, 0.3340],
+        [620, 0.6915, 0.3083],
+        [640, 0.7190, 0.2809],
+        [660, 0.7300, 0.2700],
+        [700, 0.7347, 0.2653],
+      ];
+
+      const GAMUTS = {
+        acesAp0: {
+          color: "#c084fc",
+          dash: [6, 3],
+          pts: [
+            [0.7347, 0.2653],
+            [0.0000, 1.0000],
+            [0.0001, -0.0770],
+          ],
+        },
+        acesCg: {
+          color: "#f472b6",
+          dash: [4, 3],
+          pts: [
+            [0.7130, 0.2930],
+            [0.1650, 0.8300],
+            [0.1280, 0.0440],
+          ],
+        },
+        rec2020: {
+          color: "#38bdf8",
+          dash: [6, 4],
+          pts: [
+            [0.7080, 0.2920],
+            [0.1700, 0.7970],
+            [0.1310, 0.0460],
+          ],
+        },
+        adobeRgb: {
+          color: "#34d399",
+          dash: [2, 2],
+          pts: [
+            [0.6400, 0.3300],
+            [0.2100, 0.7100],
+            [0.1500, 0.0600],
+          ],
+        },
+        p3: {
+          color: "#facc15",
+          dash: [3, 3],
+          pts: [
+            [0.6800, 0.3200],
+            [0.2650, 0.6900],
+            [0.1500, 0.0600],
+          ],
+        },
+        rec709: {
+          color: "#ffffff",
+          dash: [],
+          pts: [
+            [0.6400, 0.3300],
+            [0.3000, 0.6000],
+            [0.1500, 0.0600],
+          ],
+        },
+      };
+
+      const X_MIN = -0.05;
+      const X_MAX = 0.78;
+      const Y_MIN = -0.10;
+      const Y_MAX = 1.04;
+
+      // Pre-render the CIE horseshoe pixels once into an offscreen canvas
+      let horseshoeBuffer = null;
+
+      function buildHorseshoeBuffer(w, h, pad) {
+        const off = document.createElement("canvas");
+        off.width = w;
+        off.height = h;
+        const ctx = off.getContext("2d");
+
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+        const toPx = (x, y) => [
+          pad.left + ((x - X_MIN) / (X_MAX - X_MIN)) * plotW,
+          pad.top + (1 - (y - Y_MIN) / (Y_MAX - Y_MIN)) * plotH,
+        ];
+
+        // Clip to spectral locus polygon
+        ctx.save();
+        ctx.beginPath();
+        SPECTRAL_LOCUS.forEach((p, idx) => {
+          const [px, py] = toPx(p[1], p[2]);
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.clip();
+
+        const img = ctx.createImageData(w, h);
+        const data = img.data;
+        for (let py = pad.top; py < h - pad.bottom; py++) {
+          const cy = Y_MIN + (1 - (py - pad.top) / plotH) * (Y_MAX - Y_MIN);
+          if (cy <= 0.001) continue;
+          for (let px = pad.left; px < w - pad.right; px++) {
+            const cx = X_MIN + ((px - pad.left) / plotW) * (X_MAX - X_MIN);
+            if (cx < 0) continue;
+            const X = cx / cy;
+            const Y = 1.0;
+            const Z = (1 - cx - cy) / cy;
+            let r = 3.2406 * X - 1.5372 * Y - 0.4986 * Z;
+            let g = -0.9689 * X + 1.8758 * Y + 0.0415 * Z;
+            let b = 0.0557 * X - 0.2040 * Y + 1.0570 * Z;
+            r = Math.max(0, r);
+            g = Math.max(0, g);
+            b = Math.max(0, b);
+            const maxC = Math.max(r, g, b, 1e-6);
+            r /= maxC;
+            g /= maxC;
+            b /= maxC;
+            const gamma = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+            const idx = (py * w + px) * 4;
+            data[idx] = Math.min(255, Math.round(gamma(r) * 255));
+            data[idx + 1] = Math.min(255, Math.round(gamma(g) * 255));
+            data[idx + 2] = Math.min(255, Math.round(gamma(b) * 255));
+            data[idx + 3] = 235;
+          }
+        }
+        const temp = document.createElement("canvas");
+        temp.width = w;
+        temp.height = h;
+        temp.getContext("2d").putImageData(img, 0, 0);
+        ctx.drawImage(temp, 0, 0);
+        ctx.restore();
+        return off;
+      }
+
+      function drawCIE() {
+        const ctx = cieCanvas.getContext("2d");
+        const w = cieCanvas.width;
+        const h = cieCanvas.height;
+        const pad = { left: 32, right: 14, top: 12, bottom: 24 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        const toPx = (x, y) => [
+          pad.left + ((x - X_MIN) / (X_MAX - X_MIN)) * plotW,
+          pad.top + (1 - (y - Y_MIN) / (Y_MAX - Y_MIN)) * plotH,
+        ];
+
+        if (!horseshoeBuffer) {
+          horseshoeBuffer = buildHorseshoeBuffer(w, h, pad);
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle grid
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx <= 0.75; gx += 0.2) {
+          const [px] = toPx(gx, 0);
+          ctx.beginPath();
+          ctx.moveTo(px, pad.top);
+          ctx.lineTo(px, h - pad.bottom);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy <= 1.0; gy += 0.2) {
+          const [, py] = toPx(0, gy);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(w - pad.right, py);
+          ctx.stroke();
+        }
+
+        // Draw Human Eye horseshoe
+        if (visibleSpaces.eye) {
+          ctx.drawImage(horseshoeBuffer, 0, 0);
+          ctx.beginPath();
+          SPECTRAL_LOCUS.forEach((p, idx) => {
+            const [px, py] = toPx(p[1], p[2]);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+          ctx.strokeStyle = "rgba(255,255,255,0.45)";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        // Wavelength callouts along horseshoe
+        ctx.fillStyle = "#98a2b8";
+        ctx.font = "10px ui-monospace, monospace";
+        [
+          [520, 0.0743, 0.8338, 4, -6],
+          [480, 0.0913, 0.1327, -26, 2],
+          [620, 0.6915, 0.3083, 4, -6],
+        ].forEach(([nm, x, y, dx, dy]) => {
+          const [px, py] = toPx(x, y);
+          ctx.fillText(nm + "nm", px + dx, py + dy);
+        });
+
+        // Draw Gamut Triangles (largest to smallest)
+        ["acesAp0", "acesCg", "rec2020", "adobeRgb", "p3", "rec709"].forEach((key) => {
+          if (!visibleSpaces[key]) return;
+          const g = GAMUTS[key];
+          ctx.save();
+          ctx.beginPath();
+          g.pts.forEach(([x, y], i) => {
+            const [px, py] = toPx(x, y);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+          ctx.fillStyle = "rgba(0,0,0,0.08)";
+          ctx.fill();
+          ctx.strokeStyle = g.color;
+          ctx.lineWidth = key === "rec709" ? 2 : 1.7;
+          ctx.setLineDash(g.dash);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // D65 White Point
+        const [wx, wy] = toPx(0.3127, 0.3290);
+        ctx.beginPath();
+        ctx.arc(wx, wy, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = "#eef1f7";
+        ctx.font = "600 10px sans-serif";
+        ctx.fillText("D65", wx + 6, wy + 3);
+
+        // Active wavelength dot on spectral locus (when spectral)
+        if (currentNm !== null) {
+          let best = SPECTRAL_LOCUS[0];
+          for (let i = 0; i < SPECTRAL_LOCUS.length - 1; i++) {
+            const a = SPECTRAL_LOCUS[i];
+            const b = SPECTRAL_LOCUS[i + 1];
+            if (currentNm >= a[0] && currentNm <= b[0]) {
+              const t = (currentNm - a[0]) / (b[0] - a[0]);
+              best = [currentNm, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+              break;
+            }
+          }
+          const [sx, sy] = toPx(best[1], best[2]);
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+          ctx.fillStyle = rgbToHex(...hsvToRgb(H % 360, 100, 100));
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        }
+
+        // Axis labels
+        ctx.fillStyle = "#98a2b8";
+        ctx.font = "10.5px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("CIE x", pad.left + plotW / 2, h - 6);
+        ctx.save();
+        ctx.translate(11, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText("CIE y", 0, 0);
+        ctx.restore();
+        ctx.textAlign = "left";
+      }
+
+      function renderAll() {
+        const pureHex = rgbToHex(...hsvToRgb(H % 360, 100, 100));
+        const [r, g, b] = hsvToRgb(H % 360, S, V);
+        const hex = rgbToHex(r, g, b);
+
+        spectrumSlider.style.setProperty("--spectrum-color", pureHex);
+        if (currentNm !== null) {
+          spectrumSlider.value = currentNm;
+          spectrumLabel.textContent = `${currentNm} nm · ${hueName(H)} (${Math.round(H)}°)`;
+        } else {
+          spectrumLabel.textContent = `Non-spectral · ${hueName(H)} (${Math.round(H)}°)`;
+        }
+
+        wheelReadout.textContent = `Hue: ${Math.round(H)}° · ${hueName(H)}`;
+
+        svSquare.style.backgroundColor = pureHex;
+        svCursor.style.left = `${S}%`;
+        svCursor.style.top = `${100 - V}%`;
+        svCursor.style.backgroundColor = hex;
+        guideV.style.left = `${S}%`;
+        guideH.style.top = `${100 - V}%`;
+
+        resultSwatch.style.backgroundColor = hex;
+        pureHueSwatch.style.backgroundColor = pureHex;
+
+        outH.textContent = `${Math.round(H)}°`;
+        outS.textContent = `${Math.round(S)}%`;
+        outV.textContent = `${Math.round(V)}%`;
+        outHex.textContent = hex;
+
+        barH.style.width = `${(H / 360) * 100}%`;
+        barH.style.background = pureHex;
+        barS.style.width = `${S}%`;
+        barS.style.background = pureHex;
+        barV.style.width = `${V}%`;
+        barV.style.background = "#e5e7eb";
+
+        stateNote.innerHTML = describeState(S, V);
+
+        drawHueWheel();
+        drawCIE();
+      }
+
+      // Spectrum slider input
+      spectrumSlider.addEventListener("input", (e) => {
+        currentNm = Number(e.target.value);
+        H = nmToHue(currentNm);
+        renderAll();
+      });
+
+      // Hue wheel drag
+      function updateWheel(e) {
+        const rect = wheelCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * wheelCanvas.width - wheelCanvas.width / 2;
+        const y = ((e.clientY - rect.top) / rect.height) * wheelCanvas.height - wheelCanvas.height / 2;
+        let deg = (Math.atan2(y, x) * 180) / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        H = Math.round(deg) % 360;
+        currentNm = hueToNm(H);
+        renderAll();
+      }
+
+      let wheelDragging = false;
+      wheelCanvas.addEventListener("pointerdown", (e) => {
+        wheelDragging = true;
+        wheelCanvas.setPointerCapture(e.pointerId);
+        updateWheel(e);
+      });
+      wheelCanvas.addEventListener("pointermove", (e) => {
+        if (wheelDragging) updateWheel(e);
+      });
+      wheelCanvas.addEventListener("pointerup", () => {
+        wheelDragging = false;
+      });
+
+      // Gamut toggles
+      document.querySelectorAll(".gamut-pill").forEach((pill) => {
+        const key = pill.dataset.space;
+        pill.addEventListener("mouseenter", () => {
+          gamutInfo.textContent = SPACE_INFO[key];
+        });
+        pill.addEventListener("click", () => {
+          visibleSpaces[key] = !visibleSpaces[key];
+          pill.classList.toggle("off", !visibleSpaces[key]);
+          gamutInfo.textContent = SPACE_INFO[key];
+          drawCIE();
+        });
+      });
+
+      // SV Square drag
+      function updateSV(e) {
+        const rect = svSquare.getBoundingClientRect();
+        const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        S = (x / rect.width) * 100;
+        V = (1 - y / rect.height) * 100;
+        renderAll();
+      }
+
+      let svDragging = false;
+      svSquare.addEventListener("pointerdown", (e) => {
+        svDragging = true;
+        svSquare.setPointerCapture(e.pointerId);
+        updateSV(e);
+      });
+      svSquare.addEventListener("pointermove", (e) => {
+        if (svDragging) updateSV(e);
+      });
+      svSquare.addEventListener("pointerup", () => {
+        svDragging = false;
+      });
+      svSquare.addEventListener("keydown", (e) => {
+        const step = e.shiftKey ? 10 : 2;
+        if (e.key === "ArrowRight") S = Math.min(100, S + step);
+        else if (e.key === "ArrowLeft") S = Math.max(0, S - step);
+        else if (e.key === "ArrowUp") V = Math.min(100, V + step);
+        else if (e.key === "ArrowDown") V = Math.max(0, V - step);
+        else return;
+        e.preventDefault();
+        renderAll();
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          S = Number(btn.dataset.s);
+          V = Number(btn.dataset.v);
+          renderAll();
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
