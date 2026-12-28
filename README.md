@@ -16,6 +16,11 @@ A self-contained, zero-dependency interactive HTML guide explaining the fundamen
 5. **Color Temperature & White Balance (The Shared Gray Point)** — 7 real-world lighting scenarios (*Candle*, *Tungsten*, *Sunlight*, *Daylight*, *Fluorescent*, *Cheap LED*, *Sunset*) with `Neutralize to Perfect Gray`, an interactive 2D Gray Card Position cross (`Cool / Warm × Green / Magenta`), and 3 live RGB SV shift squares.
 6. **Tone Curve (Blacks → Whites) & RGB Curves** — Draggable 5-point monotone cubic Tone Curve (`Blacks`, `Shadows`, `Midtones`, `Highlights`, `Whites`) with background histogram, `Luma / R / G / B` channels, presets (`S-Curve`, `Faded Film`, `Offset +28`, `Teal & Warm`), 5-zone ramp, and 3 live RGB SV trackers.
 
+### Section 2 — Color Groups & Color Relativity
+1. **Warm vs. Cool Split & Color Relativity** — Hue wheel cut along the Green (`120°`) ↔ Magenta (`300°`) axis with Blue (Cool) and Orange (Warm) poles, plus an interactive simultaneous-contrast illusion with a `Reveal (Bridge)` proof button.
+2. **All 6 Classic Color Groups** — Interactive Hue wheel, live scene, and 5-swatch palette for **Monochromatic**, **Analogous**, **Complementary**, **Split-Complementary**, **Triadic**, and **Tetradic** harmonies.
+3. **The 60–30–10 Color Balance Rule** — Live comparison between a chaotic 50/50 color fight and balanced 60–30–10 ratios with Dominant %, Accent %, and Background Saturation sliders.
+
 ## Local Usage
 
 Simply open `index.html` in any modern browser — no build step or server required.
