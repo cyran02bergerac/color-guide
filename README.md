@@ -2,10 +2,9 @@
 
 A self-contained, zero-dependency interactive HTML guide explaining the fundamentals of **Color**, **Color Spaces**, **Chroma**, **Histograms**, **White Balance**, and **Tone / RGB Curves**.
 
-## Live Site
+## Live Guide (GitHub Pages)
 
-Once GitHub Pages is active, view the interactive guide at:
-`https://cyran02bergerac.github.io/color-guide/`
+👉 **[Open the Interactive Color & Color Grading Guide](https://cyran02bergerac.github.io/color-guide/)**
 
 ## What's Inside (`index.html`)
 
