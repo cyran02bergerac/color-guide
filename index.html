@@ -682,7 +682,8 @@
           <a href="#chroma-card" class="toc-pill">3. Chroma &amp; Lightness</a>
           <a href="#histogram-card" class="toc-pill">4. Histogram</a>
           <a href="#temperature-card" class="toc-pill">5. Temperature &amp; Tint</a>
-          <a href="#tone-curve-card" class="toc-pill">6. Tone &amp; RGB Curves</a>
+          <a href="#light-material-card" class="toc-pill">6. Light &amp; Materials</a>
+          <a href="#tone-curve-card" class="toc-pill">7. Tone &amp; RGB Curves</a>
         </div>
       </div>
       <div>
@@ -1365,10 +1366,367 @@
         </div>
       </div>
 
-      <!-- STEP 6: TONE CURVE (BLACKS -> WHITES) & RGB CURVES -->
-      <div class="card" id="tone-curve-card" style="margin-top: 24px;">
+      <!-- STEP 6: LIGHT SOURCE x LOCAL COLOR & MATERIAL INTERACTION -->
+      <div class="card" id="light-material-card" style="margin-top: 24px;">
         <div class="step-heading">
           <span class="step-num">Step 6</span>
+          <h2>How Light &amp; Materials Shift Local Color</h2>
+        </div>
+        <p style="color: var(--muted); margin-bottom: 16px;">
+          A <strong>blue object is NOT blue under a red sunset</strong>. An object&rsquo;s paint (its <em>Local Color</em>) can only reflect wavelengths that actually exist in the light hitting it:
+          <code style="color: var(--text);">Perceived Color = Local Color &times; Light Source</code>.
+          On top of that, the <strong>material</strong> decides whether light scatters softly (<em>Matte</em>), bounces off the surface (<em>Glossy / Metallic</em>), or <strong>passes right through it</strong> (<em>Glass Bottle / Translucent</em>).
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-bottom: 16px;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #93c5fd; display: block; margin-bottom: 3px; font-size: 12.5px;">Matte (Cloth, Skin, Chalk)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Scatters light evenly: soft transition from <code>Local &times; Light</code> to ambient shadow.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #facc15; display: block; margin-bottom: 3px; font-size: 12.5px;">Glossy (Ceramic, Plastic)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Diffuse body + a sharp specular highlight tinted by the <strong>Light Source</strong>, not the object.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #e2e8f0; display: block; margin-bottom: 3px; font-size: 12.5px;">Metallic (Gold, Chrome)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Reflections take on the <strong>metal&rsquo;s own color</strong> with dark high-contrast shadows.</span>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+            <strong style="color: #4ade80; display: block; margin-bottom: 3px; font-size: 12.5px;">Glass Bottle (Translucent)</strong>
+            <span style="font-size: 12px; color: var(--muted); line-height: 1.4;">Light <strong>passes through</strong> the core, glowing intensely and casting a colored caustic shadow!</span>
+          </div>
+        </div>
+
+        <div class="schema-box">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch;">
+            <!-- Left: Controls + Live Color Equation -->
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600;">1. Object&rsquo;s True Local Color (under White Light)</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  <button type="button" class="lm-obj" data-id="blue" style="display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2563eb;"></span>Blue</button>
+                  <button type="button" class="lm-obj" data-id="red" style="display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #dc2626;"></span>Red</button>
+                  <button type="button" class="lm-obj" data-id="green" style="display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #16a34a;"></span>Green</button>
+                  <button type="button" class="lm-obj" data-id="yellow" style="display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #eab308;"></span>Yellow</button>
+                  <button type="button" class="lm-obj" data-id="white" style="display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #e5e7eb;"></span>White</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600;">2. Light Source Color</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  <button type="button" class="lm-light" data-id="daylight" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Daylight</button>
+                  <button type="button" class="lm-light" data-id="sunset" style="background: var(--accent); color: #ffffff; border: 1px solid var(--accent); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Red Sunset</button>
+                  <button type="button" class="lm-light" data-id="candle" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Candle</button>
+                  <button type="button" class="lm-light" data-id="moon" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Blue Moon</button>
+                  <button type="button" class="lm-light" data-id="neon" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Green Neon</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600;">3. Material Interaction</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  <button type="button" class="lm-mat" data-id="matte" style="background: var(--accent); color: #ffffff; border: 1px solid var(--accent); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;">Matte</button>
+                  <button type="button" class="lm-mat" data-id="glossy" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Glossy</button>
+                  <button type="button" class="lm-mat" data-id="metal" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">Metallic</button>
+                  <button type="button" class="lm-mat" data-id="glass" style="background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer;">&#127862; Glass Bottle</button>
+                </div>
+              </div>
+
+              <!-- Live Equation Calculator: Local HEX x Light HEX = Color to Use -->
+              <div style="background: #12151d; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted);">
+                  <span>Formula: <code style="color: var(--text);">(Local &times; Light) &divide; 255 = Color to Use</code></span>
+                  <button id="lmCopyBtn" type="button" style="background: transparent; color: var(--accent); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; font-size: 10.5px; cursor: pointer;">Copy HEX</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr; align-items: center; gap: 6px; text-align: center; font-size: 10.5px; font-family: ui-monospace, monospace;">
+                  <div>
+                    <input id="lmPickLocal" type="color" value="#2870EE" aria-label="Pick Local Color" style="width: 100%; height: 28px; border: 1px solid rgba(255,255,255,0.22); border-radius: 5px; background: transparent; cursor: pointer; padding: 0; margin-bottom: 4px;" />
+                    <input id="lmHexLocal" type="text" value="#2870EE" maxlength="7" aria-label="Local Color HEX" style="width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; font-family: ui-monospace, monospace; font-size: 11px; text-align: center; text-transform: uppercase;" />
+                  </div>
+                  <strong style="color: var(--muted); font-size: 15px;">&times;</strong>
+                  <div>
+                    <input id="lmPickLight" type="color" value="#FF6C3E" aria-label="Pick Light Color" style="width: 100%; height: 28px; border: 1px solid rgba(255,255,255,0.22); border-radius: 5px; background: transparent; cursor: pointer; padding: 0; margin-bottom: 4px;" />
+                    <input id="lmHexLight" type="text" value="#FF6C3E" maxlength="7" aria-label="Light Color HEX" style="width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; font-family: ui-monospace, monospace; font-size: 11px; text-align: center; text-transform: uppercase;" />
+                  </div>
+                  <strong style="color: var(--muted); font-size: 15px;">=</strong>
+                  <div>
+                    <div id="lmSwResult" style="height: 28px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.38); margin-bottom: 4px;"></div>
+                    <div id="lmResultHex" style="color: var(--text); font-weight: 700; font-size: 11.5px; padding: 2px 0;">#282F3A</div>
+                  </div>
+                </div>
+                <div id="lmMathLine" style="font-size: 10.5px; font-family: ui-monospace, monospace; color: var(--muted); text-align: center; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 6px;"></div>
+              </div>
+
+              <div id="lmInsight" style="font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; line-height: 1.45;"></div>
+            </div>
+
+            <!-- Right: Live Lit Object / Glass Bottle Canvas -->
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;">
+              <canvas id="lmCanvas" width="380" height="260" style="width: 100%; height: auto; display: block;"></canvas>
+              <div style="padding: 10px 12px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <span id="lmCaption">Notice: Blue paint under Red Sunset shifts to dark plum &mdash; not pure blue!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const canvas = document.getElementById("lmCanvas");
+          const pickLocal = document.getElementById("lmPickLocal");
+          const pickLight = document.getElementById("lmPickLight");
+          const hexLocal = document.getElementById("lmHexLocal");
+          const hexLight = document.getElementById("lmHexLight");
+          const swResult = document.getElementById("lmSwResult");
+          const resHex = document.getElementById("lmResultHex");
+          const mathLine = document.getElementById("lmMathLine");
+          const copyBtn = document.getElementById("lmCopyBtn");
+          const insight = document.getElementById("lmInsight");
+          const caption = document.getElementById("lmCaption");
+
+          const OBJS = {
+            blue:   { name: "Blue",   rgb: [40, 112, 238] },
+            red:    { name: "Red",    rgb: [224, 52, 46] },
+            green:  { name: "Green",  rgb: [42, 184, 86] },
+            yellow: { name: "Yellow", rgb: [240, 198, 42] },
+            white:  { name: "White",  rgb: [232, 234, 238] },
+          };
+          const LIGHTS = {
+            daylight: { name: "White Daylight", rgb: [255, 255, 255], amb: [115, 138, 175], bg: ["#1d2534", "#121722"], floor: "#283040" },
+            sunset:   { name: "Red Sunset",     rgb: [255, 108, 62],  amb: [72, 66, 118],   bg: ["#3a1919", "#170e18"], floor: "#2e1a1c" },
+            candle:   { name: "Warm Candle",    rgb: [255, 170, 74],  amb: [58, 68, 102],   bg: ["#2d1d12", "#14100d"], floor: "#291e16" },
+            moon:     { name: "Blue Moonlight", rgb: [110, 168, 255], amb: [36, 52, 92],    bg: ["#101c34", "#0a0f1c"], floor: "#162033" },
+            neon:     { name: "Green Neon",     rgb: [88, 255, 128],  amb: [66, 44, 88],    bg: ["#0e2b1d", "#0b1414"], floor: "#14261e" },
+          };
+
+          let objRgb = [40, 112, 238], objName = "Blue";
+          let lightRgb = [255, 108, 62], lightName = "Red Sunset";
+          let ambRgb = [72, 66, 118];
+          let matId = "matte";
+
+          const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+          const toRgb = (a) => `rgb(${clamp(a[0])},${clamp(a[1])},${clamp(a[2])})`;
+          const toHex = (a) => "#" + a.map((v) => clamp(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+          const parseHex = (s) => {
+            const m = String(s).trim().replace(/^#/, "");
+            if (!/^[0-9a-fA-F]{6}$/.test(m)) return null;
+            return [parseInt(m.slice(0, 2), 16), parseInt(m.slice(2, 4), 16), parseInt(m.slice(4, 6), 16)];
+          };
+          const mul = (a, b, boost = 1.0) => [
+            clamp((a[0] * b[0]) / 255 * boost),
+            clamp((a[1] * b[1]) / 255 * boost),
+            clamp((a[2] * b[2]) / 255 * boost),
+          ];
+          const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+          function render() {
+            // Exact pure formula: Color Needed = (Local x Light) / 255
+            const exact = mul(objRgb, lightRgb, 1.0);
+            const exactHex = toHex(exact);
+            const shadow = mul(objRgb, ambRgb, 0.55);
+
+            const lHex = toHex(objRgb), iHex = toHex(lightRgb);
+            pickLocal.value = lHex;
+            if (document.activeElement !== hexLocal) hexLocal.value = lHex;
+            pickLight.value = iHex;
+            if (document.activeElement !== hexLight) hexLight.value = iHex;
+
+            swResult.style.background = toRgb(exact);
+            resHex.textContent = exactHex;
+            mathLine.innerHTML =
+              `<span style="color:#f87171;">R:${objRgb[0]}&times;${lightRgb[0]}&divide;255=${exact[0]}</span> &middot; ` +
+              `<span style="color:#4ade80;">G:${objRgb[1]}&times;${lightRgb[1]}&divide;255=${exact[1]}</span> &middot; ` +
+              `<span style="color:#60a5fa;">B:${objRgb[2]}&times;${lightRgb[2]}&divide;255=${exact[2]}</span>`;
+
+            const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Dynamic studio backdrop tinted subtly by the active Light Source
+            const bgTop = `rgb(${clamp(16 + lightRgb[0] * 0.16)},${clamp(18 + lightRgb[1] * 0.14)},${clamp(24 + lightRgb[2] * 0.16)})`;
+            const bgBot = "#101218";
+            const floorCol = `rgb(${clamp(22 + lightRgb[0] * 0.12)},${clamp(24 + lightRgb[1] * 0.10)},${clamp(30 + lightRgb[2] * 0.12)})`;
+
+            const bgG = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+            bgG.addColorStop(0, bgTop); bgG.addColorStop(1, bgBot);
+            ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h * 0.72);
+
+            const lampG = ctx.createRadialGradient(54, 42, 4, 54, 42, 120);
+            lampG.addColorStop(0, `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},0.95)`);
+            lampG.addColorStop(0.25, `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},0.35)`);
+            lampG.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = lampG; ctx.fillRect(0, 0, w, h * 0.75);
+
+            ctx.beginPath(); ctx.arc(54, 42, 11, 0, Math.PI * 2);
+            ctx.fillStyle = toRgb(lightRgb); ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "600 9.5px ui-monospace, monospace";
+            ctx.textAlign = "left"; ctx.fillText(`${lightName.toUpperCase()} (${iHex})`, 72, 46);
+
+            const flG = ctx.createLinearGradient(0, h * 0.70, 0, h);
+            flG.addColorStop(0, floorCol); flG.addColorStop(1, "#0b0d12");
+            ctx.fillStyle = flG; ctx.fillRect(0, h * 0.70, w, h * 0.30);
+
+            const cx = w * 0.52, cy = h * 0.50;
+
+            if (matId === "glass") {
+              const trans = mul(objRgb, lightRgb, 1.55);
+              const coreGlow = mix(trans, lightRgb, 0.28);
+
+              ctx.save();
+              ctx.beginPath(); ctx.ellipse(cx + 48, h * 0.79, 76, 17, 0, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(0,0,0,0.48)"; ctx.fill();
+              const caus = ctx.createRadialGradient(cx + 52, h * 0.79, 4, cx + 52, h * 0.79, 54);
+              caus.addColorStop(0, `rgba(${clamp(coreGlow[0])},${clamp(coreGlow[1])},${clamp(coreGlow[2])},0.88)`);
+              caus.addColorStop(0.55, `rgba(${clamp(trans[0])},${clamp(trans[1])},${clamp(trans[2])},0.42)`);
+              caus.addColorStop(1, "rgba(0,0,0,0)");
+              ctx.fillStyle = caus; ctx.beginPath(); ctx.ellipse(cx + 52, h * 0.79, 58, 12, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+
+              const drawBottle = () => {
+                ctx.beginPath();
+                ctx.moveTo(cx - 14, cy - 82); ctx.lineTo(cx + 14, cy - 82);
+                ctx.lineTo(cx + 14, cy - 48);
+                ctx.quadraticCurveTo(cx + 42, cy - 36, cx + 42, cy - 6);
+                ctx.lineTo(cx + 42, cy + 62);
+                ctx.quadraticCurveTo(cx + 42, cy + 74, cx + 28, cy + 74);
+                ctx.lineTo(cx - 28, cy + 74);
+                ctx.quadraticCurveTo(cx - 42, cy + 74, cx - 42, cy + 62);
+                ctx.lineTo(cx - 42, cy - 6);
+                ctx.quadraticCurveTo(cx - 42, cy - 36, cx - 14, cy - 48);
+                ctx.closePath();
+              };
+
+              ctx.save();
+              drawBottle(); ctx.clip();
+              const gBody = ctx.createRadialGradient(cx + 6, cy + 16, 6, cx, cy + 10, 62);
+              gBody.addColorStop(0, `rgba(${clamp(coreGlow[0])},${clamp(coreGlow[1])},${clamp(coreGlow[2])},0.92)`);
+              gBody.addColorStop(0.55, `rgba(${clamp(trans[0])},${clamp(trans[1])},${clamp(trans[2])},0.62)`);
+              gBody.addColorStop(1, `rgba(${clamp(shadow[0])},${clamp(shadow[1])},${clamp(shadow[2])},0.92)`);
+              ctx.fillStyle = gBody; ctx.fillRect(cx - 50, cy - 90, 100, 170);
+              ctx.fillStyle = `rgba(${clamp(coreGlow[0])},${clamp(coreGlow[1])},${clamp(coreGlow[2])},0.35)`;
+              ctx.fillRect(cx - 44, cy - 2, 88, 80);
+              ctx.fillStyle = `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},0.78)`;
+              ctx.fillRect(cx - 31, cy - 12, 6, 70);
+              ctx.fillStyle = "rgba(255,255,255,0.55)";
+              ctx.fillRect(cx - 9, cy - 76, 3, 28);
+              ctx.restore();
+
+              drawBottle();
+              ctx.strokeStyle = `rgba(${clamp(coreGlow[0])},${clamp(coreGlow[1])},${clamp(coreGlow[2])},0.72)`;
+              ctx.lineWidth = 2; ctx.stroke();
+
+              ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.font = "600 9px ui-monospace, monospace";
+              ctx.textAlign = "center"; ctx.fillText("TRANSMITTED CAUSTIC", cx + 52, h * 0.90);
+            } else {
+              ctx.beginPath(); ctx.ellipse(cx + 42, h * 0.79, 68, 16, 0, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill();
+
+              const R = 68;
+              ctx.save();
+              ctx.beginPath(); ctx.arc(cx, cy + 4, R, 0, Math.PI * 2); ctx.clip();
+
+              if (matId === "matte") {
+                const g = ctx.createRadialGradient(cx - 26, cy - 22, 6, cx, cy + 4, R * 1.15);
+                g.addColorStop(0, toRgb(exact));
+                g.addColorStop(0.62, toRgb(mix(exact, shadow, 0.55)));
+                g.addColorStop(1, toRgb(shadow));
+                ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R + 4, R * 2, R * 2);
+              } else if (matId === "glossy") {
+                const g = ctx.createRadialGradient(cx - 24, cy - 20, 6, cx, cy + 4, R * 1.15);
+                g.addColorStop(0, toRgb(exact));
+                g.addColorStop(0.60, toRgb(mix(exact, shadow, 0.58)));
+                g.addColorStop(1, toRgb(shadow));
+                ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R + 4, R * 2, R * 2);
+
+                const spec = ctx.createRadialGradient(cx - 28, cy - 26, 2, cx - 28, cy - 26, 24);
+                spec.addColorStop(0, `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},0.98)`);
+                spec.addColorStop(0.45, `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},0.45)`);
+                spec.addColorStop(1, "rgba(0,0,0,0)");
+                ctx.fillStyle = spec; ctx.fillRect(cx - R, cy - R + 4, R * 2, R * 2);
+              } else {
+                const hiMetal = mix(mul(objRgb, lightRgb, 1.5), objRgb, 0.25);
+                const darkBand = [shadow[0] * 0.35, shadow[1] * 0.35, shadow[2] * 0.35];
+                const g = ctx.createRadialGradient(cx - 26, cy - 24, 4, cx + 6, cy + 12, R * 1.1);
+                g.addColorStop(0, toRgb(hiMetal));
+                g.addColorStop(0.35, toRgb(exact));
+                g.addColorStop(0.65, toRgb(darkBand));
+                g.addColorStop(0.92, toRgb(mix(exact, shadow, 0.35)));
+                g.addColorStop(1, toRgb(shadow));
+                ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R + 4, R * 2, R * 2);
+              }
+              ctx.restore();
+            }
+
+            if (matId === "glass") {
+              insight.innerHTML = `<strong>Glass Bottle (${lHex} &times; ${iHex}):</strong> Light passes <em>through</em> the bottle, intensifying its filtered color inside and projecting a glowing <strong>caustic</strong> onto the table.`;
+              caption.textContent = "Translucent materials transmit light & cast colored shadows.";
+            } else if (matId === "glossy") {
+              insight.innerHTML = `<strong>Glossy (${lHex} &times; ${iHex}):</strong> Paint the body with <code>${exactHex}</code>, and paint the sharp highlight with pure Light color (<code>${iHex}</code>).`;
+              caption.textContent = "Glossy highlights reflect the Light Source color, not the paint!";
+            } else if (matId === "metal") {
+              insight.innerHTML = `<strong>Metallic (${lHex} &times; ${iHex}):</strong> Metal tints its own bright reflections around <code>${exactHex}</code> with deep dark contrast.`;
+              caption.textContent = "Metals tint their specular reflections with their own Local Color.";
+            } else {
+              insight.innerHTML = `<strong>Color to Paint = <code>${exactHex}</code>:</strong> Multiply each RGB channel of Local (<code>${lHex}</code>) by Light (<code>${iHex}</code>) and divide by 255.`;
+              caption.textContent = `Paint ${objName} under ${lightName} using ${exactHex}!`;
+            }
+          }
+
+          function clearBtns(sel) {
+            document.querySelectorAll(sel).forEach((x) => {
+              x.style.background = "var(--surface)"; x.style.color = "var(--muted)";
+              x.style.borderColor = "var(--border)"; x.style.fontWeight = "400";
+            });
+          }
+
+          pickLocal.addEventListener("input", () => {
+            const p = parseHex(pickLocal.value);
+            if (p) { objRgb = p; objName = "Custom"; clearBtns(".lm-obj"); hexLocal.value = toHex(p); render(); }
+          });
+          hexLocal.addEventListener("input", () => {
+            const p = parseHex(hexLocal.value);
+            if (p) { objRgb = p; objName = "Custom"; clearBtns(".lm-obj"); render(); }
+          });
+          pickLight.addEventListener("input", () => {
+            const p = parseHex(pickLight.value);
+            if (p) { lightRgb = p; lightName = "Custom Light"; ambRgb = [clamp(p[0] * 0.35 + 35), clamp(p[1] * 0.35 + 35), clamp(p[2] * 0.35 + 45)]; clearBtns(".lm-light"); hexLight.value = toHex(p); render(); }
+          });
+          hexLight.addEventListener("input", () => {
+            const p = parseHex(hexLight.value);
+            if (p) { lightRgb = p; lightName = "Custom Light"; ambRgb = [clamp(p[0] * 0.35 + 35), clamp(p[1] * 0.35 + 35), clamp(p[2] * 0.35 + 45)]; clearBtns(".lm-light"); render(); }
+          });
+
+          copyBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText(resHex.textContent);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy HEX"; }, 1200);
+          });
+
+          document.querySelectorAll(".lm-obj").forEach((b) => b.addEventListener("click", () => {
+            const o = OBJS[b.dataset.id]; objRgb = o.rgb.slice(); objName = o.name;
+            clearBtns(".lm-obj"); b.style.color = "var(--text)"; b.style.borderColor = "var(--accent)"; b.style.fontWeight = "600";
+            render();
+          }));
+          document.querySelectorAll(".lm-light").forEach((b) => b.addEventListener("click", () => {
+            const l = LIGHTS[b.dataset.id]; lightRgb = l.rgb.slice(); lightName = l.name; ambRgb = l.amb.slice();
+            clearBtns(".lm-light"); b.style.background = "var(--accent)"; b.style.color = "#fff"; b.style.borderColor = "var(--accent)"; b.style.fontWeight = "600";
+            render();
+          }));
+          document.querySelectorAll(".lm-mat").forEach((b) => b.addEventListener("click", () => {
+            matId = b.dataset.id;
+            clearBtns(".lm-mat"); b.style.background = "var(--accent)"; b.style.color = "#fff"; b.style.borderColor = "var(--accent)"; b.style.fontWeight = "600";
+            render();
+          }));
+
+          render();
+        })();
+      </script>
+
+      <!-- STEP 7: TONE CURVE (BLACKS -> WHITES) & RGB CURVES -->
+      <div class="card" id="tone-curve-card" style="margin-top: 24px;">
+        <div class="step-heading">
+          <span class="step-num">Step 7</span>
           <h2>Tone Curve (Blacks &rarr; Whites) &amp; RGB Curves</h2>
         </div>
         <p style="color: var(--muted); margin-bottom: 16px;">
