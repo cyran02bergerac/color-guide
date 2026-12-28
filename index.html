@@ -2389,9 +2389,44 @@
                     <button type="button" class="grd-ch" data-ch="b" style="background: transparent; color: #60a5fa; border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer;">B</button>
                   </div>
                 </div>
-                <canvas id="grdCurveCanvas" width="320" height="145" style="width: 100%; height: auto; display: block; border-radius: 7px; background: #0d1016; border: 1px solid rgba(255,255,255,0.12); cursor: ns-resize; touch-action: none;"></canvas>
+                <canvas id="grdCurveCanvas" width="320" height="128" style="width: 100%; height: auto; display: block; border-radius: 7px; background: #0d1016; border: 1px solid rgba(255,255,255,0.12); cursor: ns-resize; touch-action: none;"></canvas>
+              </div>
+
+              <!-- Stage 4: Manual Skin Mask Controls (steer skin dots onto Vectorscope Gold Line!) -->
+              <div id="grdSkinPanel" style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 11.5px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.04em;">4. Skin Mask (Steer onto Gold Line)</span>
+                  <button id="grdSkinAuto" type="button" style="background: transparent; color: #fbbf24; border: 1px solid rgba(251,191,36,0.45); border-radius: 5px; padding: 2px 7px; font-size: 10.5px; font-weight: 600; cursor: pointer;">&#10024; Auto Align</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Skin Temp</span>
+                  <input id="grdSkTemp" type="range" min="-60" max="60" value="12" style="flex: 1; height: 7px; border-radius: 999px; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #3b82f6, #cbd5e1, #f97316); cursor: pointer;" />
+                  <span id="grdSkTempV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">+12</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Skin Tint</span>
+                  <input id="grdSkTint" type="range" min="-60" max="60" value="4" style="flex: 1; height: 7px; border-radius: 999px; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #22c55e, #cbd5e1, #ec4899); cursor: pointer;" />
+                  <span id="grdSkTintV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">+4</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="width: 66px; color: var(--muted);">Skin Sat</span>
+                  <input id="grdSkSat" type="range" min="40" max="170" value="112" style="flex: 1; accent-color: #fbbf24;" />
+                  <span id="grdSkSatV" style="width: 44px; text-align: right; font-family: ui-monospace, monospace;">112%</span>
+                </div>
               </div>
             </div>
+          </div>
+
+          <!-- Live Red / Green / Blue Saturation x Value Trackers for the Full Color Grade -->
+          <div style="margin-top: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 12px;">
+              <strong style="color: var(--text);">How Your Full Color Grade Moves Red, Green &amp; Blue on the Saturation &times; Value Square</strong>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: ui-monospace, monospace; font-size: 11.5px;">
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #cbd5e1;"><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2,2"/></svg>Raw Base</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; color: #34d399;"><svg width="16" height="6"><line x1="0" y1="3" x2="16" y2="3" stroke="#34d399" stroke-width="2.5"/></svg>Graded Shift</span>
+              </div>
+            </div>
+            <div id="grdRgbTrackers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;"></div>
           </div>
         </div>
       </div>
@@ -2419,6 +2454,12 @@
       const slExp  = document.getElementById("grdExp"),  vExp  = document.getElementById("grdExpV");
       const slCon  = document.getElementById("grdCon"),  vCon  = document.getElementById("grdConV");
       const slSat  = document.getElementById("grdSat"),  vSat  = document.getElementById("grdSatV");
+      const slSkT  = document.getElementById("grdSkTemp"), vSkT = document.getElementById("grdSkTempV");
+      const slSkI  = document.getElementById("grdSkTint"), vSkI = document.getElementById("grdSkTintV");
+      const slSkS  = document.getElementById("grdSkSat"),  vSkS = document.getElementById("grdSkSatV");
+      const skinPanel = document.getElementById("grdSkinPanel");
+      const skinAutoBtn = document.getElementById("grdSkinAuto");
+      const rgbTrackers = document.getElementById("grdRgbTrackers");
 
       let protectSkin = true;
 
@@ -2545,6 +2586,7 @@
       function renderGrade() {
         const temp = Number(slTemp.value), tint = Number(slTint.value);
         const ev = Number(slExp.value), con = Number(slCon.value), sat = Number(slSat.value) / 100;
+        const skT = Number(slSkT.value), skI = Number(slSkI.value), skS = Number(slSkS.value) / 100;
         const wipePct = Number(wipeSl.value);
         const showMask = showMaskCb.checked;
 
@@ -2553,7 +2595,11 @@
         vExp.textContent = (ev > 0 ? "+" : "") + ev.toFixed(2);
         vCon.textContent = con.toFixed(2) + "×";
         vSat.textContent = Math.round(sat * 100) + "%";
+        vSkT.textContent = (skT > 0 ? "+" : "") + skT;
+        vSkI.textContent = (skI > 0 ? "+" : "") + skI;
+        vSkS.textContent = Math.round(skS * 100) + "%";
         wipeVal.textContent = wipePct + "%";
+        if (skinPanel) skinPanel.style.opacity = protectSkin ? "1" : "0.42";
 
         let gr = Math.pow(2, (temp * 0.45 + tint * 0.18) / 100);
         let gg = Math.pow(2, (-tint * 0.40) / 100);
@@ -2561,8 +2607,28 @@
         const gl = 0.2126 * gr + 0.7152 * gg + 0.0722 * gb;
         gr /= gl; gg /= gl; gb /= gl;
 
+        // Manual Skin Mask gains (steer masked skin onto Vectorscope Gold Line!)
+        let sgr = Math.pow(2, (skT * 0.55 + skI * 0.22) / 100);
+        let sgg = Math.pow(2, (-skI * 0.48) / 100);
+        let sgb = Math.pow(2, (-skT * 0.65 + skI * 0.22) / 100);
+        const sgl = 0.2126 * sgr + 0.7152 * sgg + 0.0722 * sgb;
+        sgr /= sgl; sgg /= sgl; sgb /= sgl;
+
         const expM = Math.pow(2, ev * 0.65);
         const lutM = buildLut(curves.m), lutR = buildLut(curves.r), lutG = buildLut(curves.g), lutB = buildLut(curves.b);
+
+        const gradeRgb = (r0, g0, b0) => {
+          let r = ((r0 / 255) * gr * expM - 0.5) * con + 0.5;
+          let g = ((g0 / 255) * gg * expM - 0.5) * con + 0.5;
+          let b = ((b0 / 255) * gb * expM - 0.5) * con + 0.5;
+          const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+          return [
+            lutR[lutM[Math.max(0, Math.min(255, Math.round(r * 255)))]],
+            lutG[lutM[Math.max(0, Math.min(255, Math.round(g * 255)))]],
+            lutB[lutM[Math.max(0, Math.min(255, Math.round(b * 255)))]],
+          ];
+        };
 
         const ctx = photoCv.getContext("2d");
         const img = ctx.createImageData(PW, PH), dst = img.data;
@@ -2576,29 +2642,19 @@
             const p = y * PW + x, i = p * 4;
             const sm = skinMask[p];
 
-            // Full creative grade
-            let r = ((rawData[i] / 255) * gr * expM - 0.5) * con + 0.5;
-            let g = ((rawData[i + 1] / 255) * gg * expM - 0.5) * con + 0.5;
-            let b = ((rawData[i + 2] / 255) * gb * expM - 0.5) * con + 0.5;
-            const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-            r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+            let [r8, g8, b8] = gradeRgb(rawData[i], rawData[i + 1], rawData[i + 2]);
 
-            let r8 = lutR[lutM[Math.max(0, Math.min(255, Math.round(r * 255)))]];
-            let g8 = lutG[lutM[Math.max(0, Math.min(255, Math.round(g * 255)))]];
-            let b8 = lutB[lutM[Math.max(0, Math.min(255, Math.round(b * 255)))]];
-
-            // Secondary Skin Mask Protection: keep skin tone locked onto healthy warm skin line!
+            // Stage 4 Secondary Skin Mask: apply manual Skin Temp / Tint / Sat independently of background grade!
             if (protectSkin && sm > 0.02) {
-              let sr = ((rawData[i] / 255) * 1.12 * expM - 0.5) * Math.min(1.22, con) + 0.5;
-              let sg = ((rawData[i + 1] / 255) * 0.98 * expM - 0.5) * Math.min(1.22, con) + 0.5;
-              let sb = ((rawData[i + 2] / 255) * 0.86 * expM - 0.5) * Math.min(1.22, con) + 0.5;
+              let sr = ((rawData[i] / 255) * sgr * expM - 0.5) * Math.min(1.22, con) + 0.5;
+              let sg = ((rawData[i + 1] / 255) * sgg * expM - 0.5) * Math.min(1.22, con) + 0.5;
+              let sb = ((rawData[i + 2] / 255) * sgb * expM - 0.5) * Math.min(1.22, con) + 0.5;
               const sl = 0.2126 * sr + 0.7152 * sg + 0.0722 * sb;
-              const sSat = Math.min(1.25, Math.max(0.95, sat));
-              sr = sl + (sr - sl) * sSat; sg = sl + (sg - sl) * sSat; sb = sl + (sb - sl) * sSat;
+              sr = sl + (sr - sl) * skS; sg = sl + (sg - sl) * skS; sb = sl + (sb - sl) * skS;
               const pr8 = lutM[Math.max(0, Math.min(255, Math.round(sr * 255)))];
               const pg8 = lutM[Math.max(0, Math.min(255, Math.round(sg * 255)))];
               const pb8 = lutM[Math.max(0, Math.min(255, Math.round(sb * 255)))];
-              const blend = Math.min(1, sm * 0.92);
+              const blend = Math.min(1, sm * 0.94);
               r8 = Math.round(r8 * (1 - blend) + pr8 * blend);
               g8 = Math.round(g8 * (1 - blend) + pg8 * blend);
               b8 = Math.round(b8 * (1 - blend) + pb8 * blend);
@@ -2693,6 +2749,52 @@
           cctx.fillStyle = CH_COL[activeCh]; cctx.fill();
           cctx.strokeStyle = "#0f172a"; cctx.lineWidth = 1.8; cctx.stroke();
         });
+
+        // Render 3 Live Red, Green, Blue Saturation x Value Trackers
+        if (rgbTrackers) {
+          const SAMPLES = [
+            { name: "Red",   rgb: [192, 68, 56], dot: "#ef4444" },
+            { name: "Green", rgb: [54, 142, 86], dot: "#22c55e" },
+            { name: "Blue",  rgb: [52, 108, 188], dot: "#3b82f6" },
+          ];
+          const toHsv = (r8, g8, b8) => {
+            const rn = r8 / 255, gn = g8 / 255, bn = b8 / 255;
+            const mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+            let h = 0;
+            if (d > 1e-4) {
+              h = mx === rn ? ((gn - bn) / d) % 6 : mx === gn ? (bn - rn) / d + 2 : (rn - gn) / d + 4;
+              h *= 60; if (h < 0) h += 360;
+            }
+            return [h, mx > 1e-4 ? (d / mx) * 100 : 0, mx * 100];
+          };
+          rgbTrackers.innerHTML = SAMPLES.map((s) => {
+            const [, baseS, baseV] = toHsv(s.rgb[0], s.rgb[1], s.rgb[2]);
+            const [sr8, sg8, sb8] = gradeRgb(s.rgb[0], s.rgb[1], s.rgb[2]);
+            const [curH, curS, curV] = toHsv(sr8, sg8, sb8);
+            const dS = Math.round(curS - baseS), dV = Math.round(curV - baseV);
+            const clipped = (sr8 >= 255 || sg8 >= 255 || sb8 >= 255);
+            return `
+              <div style="background: #12151d; border: 1px solid ${clipped ? "rgba(248, 113, 113, 0.7)" : "var(--border)"}; border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px;">
+                <div style="position: relative; width: 64px; height: 64px; border-radius: 6px; flex-shrink: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); background-color: hsl(${Math.round(curH)}, 100%, 50%); background-image: linear-gradient(to bottom, rgba(0,0,0,0), #000), linear-gradient(to right, #fff, rgba(255,255,255,0));">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <line x1="0" y1="50" x2="100" y2="50" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4,3" stroke-opacity="0.55" />
+                    <line x1="${baseS.toFixed(1)}" y1="${(100 - baseV).toFixed(1)}" x2="${curS.toFixed(1)}" y2="${(100 - curV).toFixed(1)}" stroke="#34d399" stroke-width="3" />
+                    <circle cx="${baseS.toFixed(1)}" cy="${(100 - baseV).toFixed(1)}" r="6" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,2" />
+                  </svg>
+                  <div style="position: absolute; left: ${curS.toFixed(1)}%; top: ${(100 - curV).toFixed(1)}%; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: rgb(${sr8},${sg8},${sb8}); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,0.85);"></div>
+                </div>
+                <div style="font-size: 11.5px; font-family: ui-monospace, monospace; line-height: 1.45; min-width: 0; flex: 1;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                    <strong style="font-family: sans-serif; font-size: 12.5px; color: ${s.dot};">${s.name}</strong>
+                    <span style="color: ${clipped ? "#f87171" : "var(--muted)"};">${clipped ? "CLIP 255" : `V ${Math.round(curV)}%`}</span>
+                  </div>
+                  <div style="color: var(--text);">&Delta;V: ${dV >= 0 ? "+" : ""}${dV}% &middot; &Delta;S: ${dS >= 0 ? "+" : ""}${dS}%</div>
+                  <div style="color: var(--muted);">R:${sr8} G:${sg8} B:${sb8}</div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
       }
 
       skinBtn.addEventListener("click", () => {
@@ -2703,7 +2805,16 @@
         skinBtn.style.border = protectSkin ? "none" : "1px solid var(--border)";
         renderGrade();
       });
+      skinAutoBtn.addEventListener("click", () => {
+        if (!protectSkin) skinBtn.click();
+        slSkT.value = 12; slSkI.value = 4; slSkS.value = 112;
+        renderGrade();
+      });
       showMaskCb.addEventListener("change", renderGrade);
+      [slSkT, slSkI, slSkS].forEach((el) => el.addEventListener("input", () => {
+        if (!protectSkin) skinBtn.click();
+        else renderGrade();
+      }));
 
       let wipeDrag = false;
       function setWipe(e) {
